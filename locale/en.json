@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Lazygit",
+    "description": "Start lazygit in DeepSeek Harness's existing terminal from the Start guide, with bundled Linux binaries.",
+    "detail": "docs/DETAIL.md"
+  }
+}
