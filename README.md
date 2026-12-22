@@ -31,7 +31,8 @@ npm run build
 In DSH use **Plugins → Add plugin** and enter the absolute path, or call
 `plugin_manager` with `install_bundle` and the same path. The generated `lib/`
 is committed, so a published package does not need a build at install time.
-The plugin has no install scripts and downloads nothing at runtime.
+The plugin has no install scripts and downloads nothing at runtime. Reload the
+DSH page once after the first install so the Web client loads the new module.
 
 ## Use
 
@@ -39,9 +40,10 @@ Open a Session, open the right sidebar's Start guide, and choose **Lazygit**. It
 appears after **Session log**, and the **More tools** menu lists it with the
 other tools. The panel opens the Session's workspace in lazygit.
 
-The strip below the TUI holds ten essential defaults; `?` explains them and can
-open lazygit's own full, context-sensitive help. Keys reflect lazygit 0.68
-defaults and can differ if you have remapped them in your lazygit config.
+The strip below the TUI holds ten essential defaults and a `?` help hint. Press
+`?` in the running TUI to open lazygit's own complete, context-sensitive help.
+Keys reflect lazygit 0.68 defaults and can differ if you have remapped them in
+your lazygit config.
 Closing the tab ends the process; hiding the sidebar, switching tabs or
 reloading the page keeps it, and DSH reconnects the screen. If the binary is
 unavailable, the panel says so and shows an install hint instead of leaving a

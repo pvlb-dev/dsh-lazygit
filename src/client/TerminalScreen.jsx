@@ -19,17 +19,16 @@ const FOCUS_REPORTS = new Set(['\x1b[I', '\x1b[O'])
  *   visible: boolean,
  *   label: string,
  *   theme: any,
- *   active?: boolean
  * }} props
  */
-export function TerminalScreen({ state, model, visible, label, theme, active = true }) {
+export function TerminalScreen({ state, model, visible, label, theme }) {
   const element = useRef(null)
   const terminal = useRef(undefined)
   const fit = useRef(undefined)
   const lastRevision = useRef(0)
-  const current = useRef({ state, visible, label, theme, active })
+  const current = useRef({ state, visible, label, theme })
 
-  current.current = { state, visible, label, theme, active }
+  current.current = { state, visible, label, theme }
 
   useLayoutEffect(() => {
     const node = element.current
@@ -117,8 +116,8 @@ export function TerminalScreen({ state, model, visible, label, theme, active = t
   }, [label])
 
   useEffect(() => {
-    if (visible && state.writable && active) terminal.current?.focus()
-  }, [visible, state.writable, active])
+    if (visible && state.writable) terminal.current?.focus()
+  }, [visible, state.writable])
 
   return <div className="dsh-lazygit-screen" ref={element} />
 }

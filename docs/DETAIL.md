@@ -13,9 +13,8 @@ control it.
 - Pinned **lazygit 0.68.0** binaries for Linux x64 and arm64. The Host checks
   each binary's SHA-256 and executable mode; the Client prefers that binary and
   falls back to `lazygit` on `PATH`. Nothing is downloaded at runtime.
-- A compact strip of ten default shortcuts. The `?` button opens a localized
-  explanation of those shortcuts and the main actions, and can open lazygit's
-  own complete, context-sensitive keymap in the running terminal.
+- A compact strip of ten default shortcuts plus a `?` help hint. Press `?` in
+  the running terminal for lazygit's own complete, context-sensitive keymap.
 - Clear states for a missing binary, a terminal limit, a lost terminal after a
   Host restart, a read-only window and an exited process. A missing binary
   shows the command that can install it when the Linux distribution is known.

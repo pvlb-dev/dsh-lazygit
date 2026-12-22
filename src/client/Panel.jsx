@@ -1,6 +1,6 @@
 /** Right-sidebar lazygit panel, its states and its localized help. */
-import { useEffect, useId, useRef, useState } from 'react'
-import { ACTIONS, SHORTCUTS, STRIP_IDS } from './help.js'
+import { useEffect, useRef, useState } from 'react'
+import { SHORTCUTS, STRIP_IDS } from './help.js'
 import { LazygitIcon } from './icons.jsx'
 import {
   MISSING_BINARY_EXIT,
@@ -58,7 +58,6 @@ function LazygitTerminal({ t, useTabInfo, useTheme, useTerminal, view, status })
   const theme = useTheme(value => value)
   const model = view(tab.id)
   const state = useTerminal(tab.id) ?? { phase: 'idle', writable: false }
-  const [helpOpen, setHelpOpen] = useState(false)
   const launchAttempted = useRef(false)
 
   useEffect(() => model.mount(), [model])
@@ -87,7 +86,6 @@ function LazygitTerminal({ t, useTabInfo, useTheme, useTerminal, view, status })
   const ended = state.info?.state === 'exited' || state.phase === 'closed'
   const retry = !ended && (state.phase === 'failed' || state.phase === 'disconnected')
   const readOnly = state.phase === 'connected' && state.info?.state === 'running' && !state.writable
-  const canOpenTuiHelp = state.phase === 'connected' && state.writable && state.info?.state === 'running'
   const issue = issueText(state.issue, t)
   const statusText = terminalStatus(state, t)
   const error = state.phase === 'disconnected' || state.issue === 'missingTerminal'
@@ -145,32 +143,21 @@ function LazygitTerminal({ t, useTabInfo, useTheme, useTerminal, view, status })
                   visible={tab.visible}
                   label={t('title')}
                   theme={theme}
-                  active={!helpOpen}
                 />
               )}
               {error !== undefined && <p className="dsh-lazygit-error" role="alert">{error}</p>}
             </>}
       </div>
-      <HelpStrip t={t} onOpenHelp={() => { setHelpOpen(true) }} />
-      <HelpDialog
-        open={helpOpen}
-        onClose={() => { setHelpOpen(false) }}
-        t={t}
-        canOpenTuiHelp={canOpenTuiHelp}
-        onOpenTuiHelp={() => {
-          model.write('?', true)
-          setHelpOpen(false)
-        }}
-      />
+      <ShortcutStrip t={t} />
     </section>
   )
 }
 
 /**
- * The compact strip of advertised shortcuts and the `?` launcher.
- * @param {{ t: any, onOpenHelp: () => void }} props
+ * The compact strip of shortcut hints, including the `?` help hint.
+ * @param {{ t: any }} props
  */
-function HelpStrip({ t, onOpenHelp }) {
+function ShortcutStrip({ t }) {
   return (
     <div className="dsh-lazygit-helpbar">
       <div className="dsh-lazygit-strip" role="group" aria-label={t('shortcuts.aria')}>
@@ -191,108 +178,7 @@ function HelpStrip({ t, onOpenHelp }) {
           )
         })}
       </div>
-      <button
-        type="button"
-        className="dsh-lazygit-question"
-        aria-label={t('help.open')}
-        aria-haspopup="dialog"
-        onClick={onOpenHelp}
-      >
-        ?
-      </button>
     </div>
-  )
-}
-
-/**
- * Localized help dialog. The exhaustive lazygit keymap stays in lazygit; this
- * dialog can open it in the running TUI.
- * @param {{
- *   open: boolean,
- *   onClose: () => void,
- *   t: any,
- *   canOpenTuiHelp: boolean,
- *   onOpenTuiHelp: () => void
- * }} props
- */
-function HelpDialog({ open, onClose, t, canOpenTuiHelp, onOpenTuiHelp }) {
-  const dialog = useRef(null)
-  const titleId = useId()
-
-  useEffect(() => {
-    const node = dialog.current
-    if (node === null) return
-    if (open && !node.open) node.showModal()
-    else if (!open && node.open) node.close()
-  }, [open])
-
-  useEffect(() => {
-    const node = dialog.current
-    if (node === null) return
-    const handleClose = () => { onClose() }
-    node.addEventListener('close', handleClose)
-    return () => { node.removeEventListener('close', handleClose) }
-  }, [onClose])
-
-  return (
-    <dialog
-      ref={dialog}
-      className="dsh-lazygit-dialog"
-      aria-labelledby={titleId}
-      data-shortcut-modal="lazygit-help"
-      onClick={(event) => {
-        if (event.target === dialog.current) dialog.current?.close()
-      }}
-    >
-      <div className="dsh-lazygit-dialog-body">
-        <header className="dsh-lazygit-dialog-head">
-          <h2 id={titleId} className="dsh-lazygit-heading">{t('help.title')}</h2>
-          <button type="button" className="dsh-lazygit-button" onClick={() => { dialog.current?.close() }}>
-            {t('help.close')}
-          </button>
-        </header>
-        <p className="dsh-lazygit-copy">{t('help.intro')}</p>
-        <section aria-labelledby={`${titleId}-shortcuts`}>
-          <h3 id={`${titleId}-shortcuts`} className="dsh-lazygit-subheading">{t('help.shortcuts')}</h3>
-          <ul className="dsh-lazygit-keylist">
-            {SHORTCUTS.map(shortcut => (
-              <li key={shortcut.id} className="dsh-lazygit-keyrow">
-                <span className="dsh-lazygit-keys">
-                  {shortcut.keys.map(key => <kbd key={key}>{key}</kbd>)}
-                </span>
-                <span>
-                  <strong>{t(`shortcut.${shortcut.id}.label`)}.</strong>{' '}
-                  {t(`shortcut.${shortcut.id}.detail`)}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-        <section aria-labelledby={`${titleId}-actions`}>
-          <h3 id={`${titleId}-actions`} className="dsh-lazygit-subheading">{t('help.actions')}</h3>
-          <dl className="dsh-lazygit-actions">
-            {ACTIONS.map(action => (
-              <div key={action} className="dsh-lazygit-action">
-                <dt>{t(`action.${action}.label`)}</dt>
-                <dd>{t(`action.${action}.detail`)}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-        <section className="dsh-lazygit-dialog-foot" aria-labelledby={`${titleId}-full`}>
-          <h3 id={`${titleId}-full`} className="dsh-lazygit-subheading">{t('help.fullTitle')}</h3>
-          <p className="dsh-lazygit-copy">{t('help.fullBody')}</p>
-          <button
-            type="button"
-            className="dsh-lazygit-button primary"
-            disabled={!canOpenTuiHelp}
-            onClick={onOpenTuiHelp}
-          >
-            {t('help.openTui')}
-          </button>
-        </section>
-      </div>
-    </dialog>
   )
 }
 

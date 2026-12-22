@@ -13,10 +13,9 @@ Agent steuert es nicht.
 - Eingebettete **Lazygit-0.68.0-Binaries** für Linux x64 und arm64. Der Host
   prüft SHA-256 und Ausführbarkeit; der Client bevorzugt dieses Binary und
   fällt auf `lazygit` aus `PATH` zurück. Zur Laufzeit wird nichts heruntergeladen.
-- Ein kompakter Streifen mit zehn Standardtasten. Der `?`-Knopf öffnet eine
-  lokalisierte Erklärung der Tasten und der wichtigsten Aktionen und kann
-  Lazygits eigene vollständige, kontextabhängige Keymap im laufenden Terminal
-  öffnen.
+- Ein kompakter Streifen mit zehn Standardtasten und einem `?`-Hilfehinweis.
+  Mit `?` im laufenden Terminal öffnest du Lazygits eigene vollständige,
+  kontextabhängige Keymap.
 - Klare Zustände für fehlendes Binary, Terminal-Limit, verlorenes Terminal nach
   einem Host-Neustart, schreibgeschütztes Fenster und beendeten Prozess. Bei
   fehlendem Binary wird, wenn die Linux-Distribution erkannt wird, ein passender

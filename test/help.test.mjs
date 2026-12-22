@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { ACTIONS, SHORTCUTS, STRIP_IDS } from '../src/client/help.js'
+import { SHORTCUTS, STRIP_IDS } from '../src/client/help.js'
 import { de, en } from '../src/client/locales.js'
 
 const root = join(fileURLToPath(new URL('.', import.meta.url)), '..')
@@ -18,25 +18,16 @@ test('both UI locales have identical, non-empty keys', () => {
   }
 })
 
-test('the strip has ten unique shortcuts and every one is explainable', () => {
-  assert.equal(STRIP_IDS.length, 10)
-  assert.equal(SHORTCUTS.length, 10)
-  assert.equal(new Set(STRIP_IDS).size, 10)
+test('the strip has unique shortcuts, including the help hint, and every one is explainable', () => {
+  assert.equal(STRIP_IDS.length, 11)
+  assert.equal(SHORTCUTS.length, 11)
+  assert.equal(new Set(STRIP_IDS).size, 11)
   for (const shortcut of SHORTCUTS) {
     assert.ok(shortcut.keys.length > 0)
     for (const key of ['label', 'detail']) {
       const id = `shortcut.${shortcut.id}.${key}`
       assert.ok(id in en, id)
       assert.ok(id in de, id)
-    }
-  }
-})
-
-test('every advertised action has copy in both locales', () => {
-  for (const action of ACTIONS) {
-    for (const key of ['label', 'detail']) {
-      assert.ok(`action.${action}.${key}` in en)
-      assert.ok(`action.${action}.${key}` in de)
     }
   }
 })

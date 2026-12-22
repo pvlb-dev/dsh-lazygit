@@ -1,5 +1,5 @@
-/* The panel, help strip and help dialog. Theme tokens are DSH's, with
-   conservative fallbacks so a light/dark switch never leaves a fixed palette. */
+/* The panel and shortcut strip. Theme tokens are DSH's, with conservative
+   fallbacks so a light/dark switch never leaves a fixed palette. */
 
 .dsh-lazygit {
   display: flex;
@@ -81,15 +81,6 @@
   color: var(--dsw-alias-label-primary, inherit);
   font-size: 16px;
   line-height: 1.35;
-}
-
-.dsh-lazygit-subheading {
-  margin: 18px 0 8px;
-  color: var(--dsw-alias-label-secondary, inherit);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
 }
 
 .dsh-lazygit-copy {
@@ -198,28 +189,6 @@
   filter: brightness(1.08);
 }
 
-.dsh-lazygit-question {
-  display: inline-flex;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  border: 1px solid var(--dsw-alias-border-l2, rgba(128, 128, 128, 0.35));
-  border-radius: 50%;
-  background: var(--dsw-alias-card-fill, rgba(128, 128, 128, 0.1));
-  color: var(--dsw-alias-label-primary, inherit);
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.dsh-lazygit-question:hover {
-  background: var(--dsw-alias-interactive-bg-hover, var(--dsw-alias-card-fill-hover, rgba(128, 128, 128, 0.18)));
-}
-
 .dsh-lazygit-command {
   max-width: min(100%, 56ch);
   margin: 0;
@@ -242,99 +211,6 @@
   gap: 8px;
 }
 
-.dsh-lazygit-dialog {
-  width: min(560px, calc(100vw - 24px));
-  max-width: none;
-  max-height: min(82vh, 760px);
-  padding: 0;
-  overflow: hidden;
-  border: 1px solid var(--dsw-alias-border-l2, rgba(128, 128, 128, 0.35));
-  border-radius: 12px;
-  background: var(--dsw-alias-bg-layer-2, #1b1d21);
-  color: var(--dsw-alias-label-primary, #d8dde5);
-  box-shadow: var(--dsw-elevation-panel, 0 16px 50px rgba(0, 0, 0, 0.35));
-}
-
-.dsh-lazygit-dialog::backdrop {
-  background: var(--dsw-alias-bg-mask-1, rgba(0, 0, 0, 0.5));
-}
-
-.dsh-lazygit-dialog-body {
-  display: flex;
-  flex-direction: column;
-  max-height: min(80vh, 740px);
-  padding: 16px;
-  overflow: auto;
-}
-
-.dsh-lazygit-dialog-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.dsh-lazygit-dialog-head .dsh-lazygit-button {
-  flex: 0 0 auto;
-}
-
-.dsh-lazygit-dialog-body > .dsh-lazygit-copy {
-  max-width: none;
-  margin-top: 8px;
-}
-
-.dsh-lazygit-keylist {
-  display: grid;
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.dsh-lazygit-keyrow {
-  display: grid;
-  grid-template-columns: minmax(56px, max-content) minmax(0, 1fr);
-  gap: 10px;
-  align-items: baseline;
-  color: var(--dsw-alias-label-secondary, inherit);
-  line-height: 1.55;
-}
-
-.dsh-lazygit-keyrow strong {
-  color: var(--dsw-alias-label-primary, inherit);
-  font-weight: 600;
-}
-
-.dsh-lazygit-actions {
-  display: grid;
-  gap: 10px;
-  margin: 0;
-}
-
-.dsh-lazygit-action dt {
-  color: var(--dsw-alias-label-primary, inherit);
-  font-weight: 600;
-}
-
-.dsh-lazygit-action dd {
-  margin: 2px 0 0;
-  color: var(--dsw-alias-label-secondary, inherit);
-  line-height: 1.55;
-}
-
-.dsh-lazygit-dialog-foot {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-  margin-top: 6px;
-  padding-top: 2px;
-}
-
-.dsh-lazygit-dialog-foot .dsh-lazygit-subheading {
-  margin-top: 16px;
-}
-
 .dsh-lazygit-title {
   display: inline-flex;
   align-items: center;
@@ -346,10 +222,5 @@
 @media (max-width: 420px) {
   .dsh-lazygit-state {
     padding: 16px;
-  }
-
-  .dsh-lazygit-keyrow {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2px;
   }
 }

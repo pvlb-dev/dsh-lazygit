@@ -1,8 +1,9 @@
 /** The shortcuts the plugin advertises and the explanations behind them. */
 
 /**
- * Ten defaults from lazygit 0.68.0. They are deliberately a small quick
- * reference, not a copy of lazygit's complete context-sensitive keymap.
+ * The capabilities shown as hints below the terminal. They are lazygit 0.68.0
+ * defaults plus a pointer to lazygit's own `?` help, not a copy of its complete
+ * context-sensitive keymap.
  */
 export const SHORTCUTS = [
   { id: 'panels', keys: ['Tab'] },
@@ -15,10 +16,8 @@ export const SHORTCUTS = [
   { id: 'push', keys: ['P'] },
   { id: 'discard', keys: ['d'] },
   { id: 'quit', keys: ['q'] },
+  { id: 'help', keys: ['?'] },
 ]
 
 /** The order used by the strip below the terminal. */
 export const STRIP_IDS = SHORTCUTS.map(shortcut => shortcut.id)
-
-/** Short explanations of what the main operations change. */
-export const ACTIONS = ['stage', 'commit', 'sync', 'discard', 'quit']
