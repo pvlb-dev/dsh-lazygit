@@ -2,7 +2,7 @@
 import { de, en } from './locales.js'
 import { LazygitIcon, LazygitTitle } from './icons.jsx'
 import { LazygitPanel } from './Panel.jsx'
-import { installRetention } from './retention.js'
+import { installRetention, retainTerminalHolds } from './retention.js'
 
 const PLUGIN_ID = 'dsh-lazygit'
 const TAB_KIND = 'lazygit'
@@ -49,6 +49,13 @@ export function apply(ctx) {
   }), 'dsh-lazygit: close handler')
 
   ctx.effect(() => installRetention(ctx), 'dsh-lazygit: terminal holds')
+  const refreshHolds = () => {
+    try {
+      retainTerminalHolds(ctx)
+    } catch {
+      // The sidebar can be between compositions; retention subscriptions retry.
+    }
+  }
 
   const view = (sessionId, key) => {
     const navigation = ctx.sidebarRight.tabDomain.occurrence(sessionId, { id: key }).navigation.getSnapshot()
@@ -65,6 +72,7 @@ export function apply(ctx) {
     locale: LOCALE_NS,
     inject: (sessionId) => ({
       view: key => view(sessionId, key),
+      refreshHolds,
       keyedHooks: { terminal: key => view(sessionId, key).state },
       hooks: { theme },
     }),

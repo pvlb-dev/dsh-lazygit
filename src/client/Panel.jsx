@@ -53,14 +53,22 @@ export function LazygitPanel(props) {
  * A mounted terminal occurrence plus help.
  * @param {any} props
  */
-function LazygitTerminal({ t, useTabInfo, useTheme, useTerminal, view, status }) {
+function LazygitTerminal({ t, useTabInfo, useTheme, useTerminal, view, refreshHolds, status }) {
   const { tab } = useTabInfo()
   const theme = useTheme(value => value)
   const model = view(tab.id)
   const state = useTerminal(tab.id) ?? { phase: 'idle', writable: false }
   const launchAttempted = useRef(false)
+  const holdRefresh = useRef(refreshHolds)
 
-  useEffect(() => model.mount(), [model])
+  holdRefresh.current = refreshHolds
+
+  useEffect(() => {
+    // The binding exists by now; re-assert the shared hold after any late core
+    // reconciliation, then attach. This is what makes a reload reconnect.
+    holdRefresh.current()
+    return model.mount()
+  }, [model])
 
   useEffect(() => {
     if (launchAttempted.current) return
@@ -94,6 +102,7 @@ function LazygitTerminal({ t, useTabInfo, useTheme, useTerminal, view, status })
 
   const reopen = () => { tab.actions.openTab('lazygit', { replaceTab: true }) }
   const retryTerminal = () => {
+    holdRefresh.current()
     if (state.info === undefined) void model.refresh()
     else model.connect()
   }

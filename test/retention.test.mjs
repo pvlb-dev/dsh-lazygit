@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { installRetention, terminalTabsForHolds } from '../src/client/retention.js'
+import { installRetention, retainTerminalHolds, terminalTabsForHolds } from '../src/client/retention.js'
 
 test('the hold filter keeps terminal and lazygit tabs only', () => {
   const tabs = [
@@ -55,4 +55,22 @@ test('retention writes the union after the built-in synchronous subscriber', () 
   assert.equal(listeners.size, 0)
   snapshot = []
   assert.equal(jobs.length, 0)
+})
+
+test('a direct refresh reasserts lazygit holds after a reconnect', () => {
+  let snapshot = [
+    { kind: 'terminal', id: 't1' },
+    { kind: 'lazygit', id: 'l1' },
+    { kind: 'files', id: 'f1' },
+  ]
+  const calls = []
+  const ctx = {
+    webTerminals: { retainTabs: tabs => { calls.push(tabs.map(tab => tab.id)) } },
+    sidebarRight: { openTabs: { getSnapshot: () => snapshot } },
+  }
+  retainTerminalHolds(ctx)
+  assert.deepEqual(calls, [['t1', 'l1']])
+  snapshot = [{ kind: 'lazygit', id: 'l2' }]
+  retainTerminalHolds(ctx)
+  assert.deepEqual(calls.at(-1), ['l2'])
 })

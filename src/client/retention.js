@@ -13,6 +13,17 @@ export function terminalTabsForHolds(tabs) {
 }
 
 /**
+ * Write the shared hold set immediately. Used after a lazygit view exists (its
+ * binding is created inside webTerminals.view) and before a manual reconnect,
+ * where the one-shot startup reconciliation can lose a race with a late core
+ * provider write.
+ * @param {{ webTerminals: { retainTabs: Function }, sidebarRight: { openTabs: { getSnapshot: Function } } }} ctx
+ */
+export function retainTerminalHolds(ctx) {
+  ctx.webTerminals.retainTabs(terminalTabsForHolds(ctx.sidebarRight.openTabs.getSnapshot()))
+}
+
+/**
  * Install the shared retention reconciliation.
  *
  * `webTerminals.retainTabs` replaces the whole set. The built-in terminal
@@ -39,7 +50,7 @@ export function installRetention(ctx, { schedule = queueMicrotask } = {}) {
       scheduled = false
       if (disposed) return
       try {
-        ctx.webTerminals.retainTabs(terminalTabsForHolds(ctx.sidebarRight.openTabs.getSnapshot()))
+        retainTerminalHolds(ctx)
       } catch {
         // A disposing sidebar can reject the reconcile; the next layout change retries.
       }
