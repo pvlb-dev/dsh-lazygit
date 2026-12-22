@@ -49,9 +49,6 @@ for (const required of [
   'bin/lazygit/0.68.0/linux-x64/lazygit',
   'bin/lazygit/0.68.0/linux-arm64/lazygit',
   'LICENSES/lazygit-MIT.txt',
-  'LICENSES/xterm-MIT.txt',
-  'LICENSES/xterm-addon-fit-MIT.txt',
-  'LICENSES/dsh-MIT.txt',
 ]) {
   assert.ok(files.has(required), `missing from package: ${required}`)
 }

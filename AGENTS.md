@@ -3,7 +3,7 @@
 | field | value |
 |---|---|
 | project | dsh-lazygit |
-| purpose | Lazygit as a right-sidebar tab in the DSH Web UI; working means it opens in the Session workspace, survives tab switches and reloads, ends on close, and never hides a missing binary behind a dead terminal |
+| purpose | a Lazygit card in the DSH Web Start guide that opens the existing terminal tab in the Session workspace; the core terminal owns holds, reconnect and cleanup |
 | org / repo | `dsh-plugins/dsh-lazygit` |
 | origin | `git@git.pvlb.dev:dsh-plugins/dsh-lazygit.git` |
 | knowledge repo | `git@git.pvlb.dev:agentic/dsh-lazygit.git` |
@@ -18,17 +18,18 @@ rules, the trigger table and the traps that bite first.
 
 ## What this is
 
-`dsh-lazygit` is a DSH profile bundle that adds **Lazygit** to the Web right
-sidebar, next to Workspace files, New terminal and Session log. It launches the
-TUI in the Session's current workspace through the terminal controller, bundles
-pinned Lazygit binaries for Linux x64/arm64, and adds a small localized shortcut
-strip. It registers no agent tool, prompt section or settings page.
+`dsh-lazygit` is a DSH profile bundle that adds a **Lazygit** card to the Web
+right sidebar's Start guide. Selecting it opens the existing **terminal** tab in
+the current Session, runs lazygit there and renames the tab. The core terminal
+plugin owns the renderer, window holds, reconnect and cleanup. The bundle ships
+pinned Lazygit binaries for Linux x64/arm64. It registers no agent tool, prompt
+section or settings page.
 
 DSH 0.2.2 is the development target on this box. The plugin must remain
 compatible with 0.3.0; 0.3.0-rc.4 is available in `mirrors/deepseek-harness`
 but is not booted here while the operator works on this box.
 
-License is Apache-2.0. Lazygit and xterm retain their MIT notices.
+License is Apache-2.0. The bundled Lazygit executable retains its MIT notice.
 
 ## AGENTS.d — the private knowledge repo, not part of this repo
 
@@ -46,10 +47,10 @@ of guessing.
 | file | holds |
 |---|---|
 | `AGENTS.d/GIT.md` | identity, signing, tokens, the box's SSH workaround |
-| `AGENTS.d/architecture.md` | halves, right-sidebar API, terminal ownership, launch, binaries |
+| `AGENTS.d/architecture.md` | halves, guide/launcher handoff, terminal ownership, binaries |
 | `AGENTS.d/deployment.md` | local profile installation and the operator smoke checklist |
 | `AGENTS.d/forge.md` | CI, package identity, deferred release path |
-| `AGENTS.d/gotchas.md` | retention, xterm, 0.2/0.3 and packaging traps |
+| `AGENTS.d/gotchas.md` | terminal-ownership trap, 0.2/0.3 and packaging traps |
 
 A topic that gets a new knowledge file needs a trigger row here in the same
 pass. The knowledge repo holds private planning and deployment detail; product
@@ -114,7 +115,7 @@ name. A package in the wrong namespace cannot be retracted.
 
 | if the task touches… | read first |
 |---|---|
-| the sidebar panel, terminal tab, guide or help UI | `architecture.md` |
+| the Lazygit card, launcher tab, terminal handoff | `architecture.md` |
 | the lazygit binary, checksum, platform or launch command | `architecture.md`, `gotchas.md` |
 | CI, secrets, package identity, release | `forge.md` |
 | installing, refreshing or verifying in the DSH profile | `deployment.md` |
@@ -124,15 +125,13 @@ name. A package in the wrong namespace cannot be retracted.
 
 ## Traps that bite first on srvbtw
 
-- **The mode is a right-sidebar tab, not `sidebar.panellist`.** Files, terminal
-  and Session log are tab types there. The kickoff's `sidebar.panellist` note is
-  wrong; the correct seats are `sidebarRightTabs` plus
-  `sidebar.right.pane.tab`, keyed by provider id.
-- **`webTerminals.retainTabs` replaces, it does not add.** Terminal views need a
-  hold even for output. The plugin must keep the union of `terminal` and
-  `lazygit` tabs; see `gotchas.md`.
-- **DSH keeps its terminal React component private.** This plugin owns a small
-  xterm glue layer. The model (`webTerminals`) is public; the UI is not.
+- **Do not build another terminal view.** Lazygit runs in the core `terminal`
+  type, which owns xterm, holds, reconnect and cleanup. This plugin has only a
+  transient `lazygit` launcher tab and a guide card.
+- **Never write the terminal hold set from this plugin.** `webTerminals.retainTabs`
+  replaces the whole set and the core terminal provider owns it. The earlier
+  custom type/tab path caused a reconnect loop and a CPU incident; see
+  `gotchas.md`.
 - **0.3.0-rc.4 exists but is not booted here.** Validate compatibility against
   its source contracts; do not claim a live 0.3 smoke test or switch the box.
 - **7.6 GiB RAM, 4 cores, and DSH itself holds several GiB.** One CI job, no
@@ -140,7 +139,7 @@ name. A package in the wrong namespace cannot be retracted.
 - **No sudo in the agent session.** Root work is an issue in the owning repo.
 - **The sandbox can reject the system SSH include.** Use the `GIT_SSH_COMMAND`
   override in `AGENTS.d/GIT.md` for one git command; the key is fine.
-- **The package carries two ~15 MB binaries.** Verify they survive packing and
+- **The package carries two ~20 MB binaries.** Verify they survive packing and
   keep the executable bit. No runtime download as a silent fallback.
 
 ## Repo layout
@@ -151,7 +150,7 @@ README.md               install, use, limitations
 LICENSE                 Apache-2.0 (plugin); third-party notices are separate
 CHANGELOG.md            release notes source
 src/host/               binary resolution, status route, cross-version auth fence
-src/client/             sidebar type, xterm panel, launch logic, help, locales
+src/client/             guide card, transient launcher, command, status, locales
 scripts/build.mjs       esbuild host/client build
 test/                   Node tests (logic, package, binary support)
 bin/lazygit/...         pinned lazygit binaries and manifest

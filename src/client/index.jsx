@@ -1,21 +1,23 @@
-/** Register the lazygit mode in the DSH Web right Sidebar. */
+/** Register the Lazygit guide card that opens the core terminal. */
 import { de, en } from './locales.js'
-import { LazygitIcon, LazygitTitle } from './icons.jsx'
-import { LazygitPanel } from './Panel.jsx'
-import { installRetention, retainTerminalHolds } from './retention.js'
+import { LazygitIcon } from './icons.jsx'
+import { LazygitStarting } from './Starting.jsx'
+import { buildLaunchCommand } from './launch.js'
+import { launchLazygit } from './launcher.js'
+import { loadStatus } from './status.js'
 
 const PLUGIN_ID = 'dsh-lazygit'
 const TAB_KIND = 'lazygit'
 const LOCALE_NS = 'lazygit'
 
 /** Services the Client half needs; the DSH client manifest also names their packages. */
-export const inject = ['slots', 'locale', 'sidebarRight', 'sidebarRightTabs', 'webTerminals', 'theme']
+export const inject = ['slots', 'locale', 'sidebarRight', 'sidebarRightTabs', 'webTerminals']
 
-/** Build-time CSS text, including the xterm stylesheet. */
+/** Build-time CSS text. */
 const CSS_TEXT = __DSH_LAZYGIT_CSS__
 
 /**
- * Register the tab type, panel slots, retention and cleanup.
+ * Register the Lazygit card and its terminal-launching body.
  * @param {any} ctx - client plugin context.
  */
 export function apply(ctx) {
@@ -44,43 +46,31 @@ export function apply(ctx) {
     }],
   }), 'dsh-lazygit: tab type')
 
-  ctx.effect(() => ctx.sidebarRight.registerCloseHandler(TAB_KIND, (sessionId, tab) => {
-    ctx.webTerminals.close(sessionId, tab.id, tab.contentId)
-  }), 'dsh-lazygit: close handler')
-
-  ctx.effect(() => installRetention(ctx), 'dsh-lazygit: terminal holds')
-  const refreshHolds = () => {
-    try {
-      retainTerminalHolds(ctx)
-    } catch {
-      // The sidebar can be between compositions; retention subscriptions retry.
-    }
-  }
-
-  const view = (sessionId, key) => {
-    const navigation = ctx.sidebarRight.tabDomain.occurrence(sessionId, { id: key }).navigation.getSnapshot()
-    return ctx.webTerminals.view(sessionId, key, navigation.address)
-  }
-  const theme = {
-    getSnapshot: () => ctx.theme.getTheme(),
-    subscribe: listener => ctx.on('theme/change', listener),
-  }
-
   ctx.effect(() => ctx.slots.inject('sidebar.right.pane.tab', () => ctx.slots.register({
     name: 'sidebar.right.pane.tab',
     key: PLUGIN_ID,
     locale: LOCALE_NS,
-    inject: (sessionId) => ({
-      view: key => view(sessionId, key),
-      refreshHolds,
-      keyedHooks: { terminal: key => view(sessionId, key).state },
-      hooks: { theme },
-    }),
-  }, LazygitPanel)), 'dsh-lazygit: panel body')
-
-  ctx.effect(() => ctx.slots.inject('sidebar.right.pane.tab.title', () => ctx.slots.register({
-    name: 'sidebar.right.pane.tab.title',
-    key: PLUGIN_ID,
-    locale: LOCALE_NS,
-  }, LazygitTitle)), 'dsh-lazygit: panel title')
+    inject: (sessionId) => {
+      const started = new Set()
+      return {
+        start: (facadeId, openTerminal) => {
+          if (started.has(facadeId)) return
+          started.add(facadeId)
+          const before = new Set(ctx.sidebarRight.tabsIn(sessionId)
+            .filter(tab => tab.kind === 'terminal')
+            .map(tab => tab.id))
+          openTerminal('terminal', { replaceTab: true })
+          void launchLazygit({
+            sessionId,
+            before,
+            sidebarRight: ctx.sidebarRight,
+            webTerminals: ctx.webTerminals,
+            title: t('title'),
+            loadStatus,
+            buildCommand: buildLaunchCommand,
+          }).catch(() => {})
+        },
+      }
+    },
+  }, LazygitStarting)), 'dsh-lazygit: launcher body')
 }

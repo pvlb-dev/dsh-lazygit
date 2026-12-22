@@ -1,4 +1,4 @@
-/** Original branch-in-a-terminal glyph used by the guide, tab title and package icon. */
+/** Original branch-in-a-terminal glyph used for the Lazygit guide card. */
 export function LazygitIcon({ size = 22, className }) {
   return (
     <svg
@@ -22,14 +22,5 @@ export function LazygitIcon({ size = 22, className }) {
       <circle cx="22" cy="12.2" r="2.2" fill="currentColor" stroke="none" />
       <path d="m18.5 20.5 2 2 2-2" opacity="0.9" />
     </svg>
-  )
-}
-
-export function LazygitTitle({ t }) {
-  return (
-    <span className="dsh-lazygit-title">
-      <LazygitIcon size={14} />
-      <span>{t('title')}</span>
-    </span>
   )
 }

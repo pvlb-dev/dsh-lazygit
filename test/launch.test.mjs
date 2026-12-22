@@ -4,15 +4,7 @@ import { chmodSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync }
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
-import {
-  MISSING_BINARY_EXIT,
-  buildLaunchCommand,
-  clearLaunchMarker,
-  hasLaunchMarker,
-  launchMarkerKey,
-  setLaunchMarker,
-  shQuote,
-} from '../src/client/launch.js'
+import { MISSING_BINARY_EXIT, buildLaunchCommand, shQuote } from '../src/client/launch.js'
 
 function executable(path, body) {
   writeFileSync(path, body)
@@ -81,28 +73,16 @@ test('both missing sources end with the reserved exit code', () => {
   }
 })
 
-test('the launch marker survives reloads and can be cleared after a failed write', () => {
-  const values = new Map()
-  const storage = {
-    getItem: key => values.get(key) ?? null,
-    setItem: (key, value) => { values.set(key, value) },
-    removeItem: (key) => { values.delete(key) },
+test('a distro hint is printed as data when no binary is available', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'dsh-lazygit-launch-'))
+  try {
+    const path = shPath(dir)
+    const hint = "Install with 'sudo pacman -S lazygit'"
+    const result = run(buildLaunchCommand(null, hint), path)
+    assert.equal(result.status, MISSING_BINARY_EXIT)
+    assert.match(result.stderr, /sudo pacman -S lazygit/u)
+    assert.doesNotMatch(result.stdout, /bundled|fallback/u)
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
   }
-  assert.equal(launchMarkerKey('terminal-1'), 'dsh.lazygit.launched.v1.terminal-1')
-  assert.equal(hasLaunchMarker('terminal-1', storage), false)
-  setLaunchMarker('terminal-1', storage)
-  assert.equal(hasLaunchMarker('terminal-1', storage), true)
-  clearLaunchMarker('terminal-1', storage)
-  assert.equal(hasLaunchMarker('terminal-1', storage), false)
-})
-
-test('storage failures do not break launching', () => {
-  const storage = {
-    getItem: () => { throw new Error('denied') },
-    setItem: () => { throw new Error('denied') },
-    removeItem: () => { throw new Error('denied') },
-  }
-  assert.equal(hasLaunchMarker('terminal-2', storage), false)
-  assert.doesNotThrow(() => setLaunchMarker('terminal-2', storage))
-  assert.doesNotThrow(() => clearLaunchMarker('terminal-2', storage))
 })

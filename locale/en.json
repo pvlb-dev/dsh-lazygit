@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Lazygit",
-    "description": "Run lazygit as a right-sidebar Git terminal in the Session workspace, with bundled Linux binaries and a shortcut hint strip.",
+    "description": "Start lazygit in DeepSeek Harness's existing terminal from the Start guide, with bundled Linux binaries.",
     "detail": "docs/DETAIL.md"
   }
 }

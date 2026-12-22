@@ -1,18 +1,13 @@
 #!/usr/bin/env node
 /** Build the Host ESM module and the DSH Client module factory. */
 import { build } from 'esbuild'
-import { createRequire } from 'node:module'
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
-const require = createRequire(import.meta.url)
-
 const packageJson = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
-const xtermCss = readFileSync(require.resolve('@xterm/xterm/css/xterm.css'), 'utf8')
-const panelCss = readFileSync(join(root, 'src', 'client', 'lazygit.css'), 'utf8')
-const css = `${xtermCss}\n${panelCss}`
+const css = readFileSync(join(root, 'src', 'client', 'lazygit.css'), 'utf8')
 
 const host = await build({
   entryPoints: [join(root, 'src', 'host', 'index.js')],

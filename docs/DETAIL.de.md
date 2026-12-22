@@ -1,29 +1,28 @@
 # Lazygit
 
-**Lazygit** läuft als Tab in der rechten Sidebar von DeepSeek Harness, neben
-Workspace-Dateien, Neuem Terminal und Session-Log. Das Panel startet lazygit im
-Workspace der aktuellen Session und gibt ihm ein normales Benutzerterminal; der
-Agent steuert es nicht.
+Starte **Lazygit** über eine Karte im Start-Guide der rechten Sidebar und lass
+es im vorhandenen Terminal-Tab von DeepSeek Harness laufen. Die Karte zeigt den
+`?`-Hilfehinweis; die untere Zeile von Lazygit und seine eigene `?`-Keymap
+zeigen die aktuellen Tasten.
 
 ## Was du bekommst
 
-- Eine **Lazygit**-Karte im Start-Guide der rechten Sidebar und einen Tab mit
-  dem laufenden TUI. Mehrere Tabs werden unterstützt; das Panel folgt der
-  Fenstergröße und verbindet den Bildschirm nach Tab-Wechsel oder Reload neu.
+- Eine **Lazygit**-Karte im Start-Guide der rechten Sidebar. Die Auswahl öffnet
+  einen normalen Terminal-Tab in der aktuellen Session, startet lazygit im
+  Workspace der Session und benennt den Tab in Lazygit um.
+- Das echte Terminal-Plugin übernimmt den Rest: xterm-Darstellung, Größe,
+  Window-Holds, Reconnect, Wiederherstellung und Prozess-Cleanup. Der Agent
+  steuert dieses Benutzerterminal nicht.
 - Eingebettete **Lazygit-0.68.0-Binaries** für Linux x64 und arm64. Der Host
-  prüft SHA-256 und Ausführbarkeit; der Client bevorzugt dieses Binary und
+  prüft SHA-256 und Ausführbarkeit; der Launcher bevorzugt dieses Binary und
   fällt auf `lazygit` aus `PATH` zurück. Zur Laufzeit wird nichts heruntergeladen.
-- Ein kompakter Streifen mit zehn Standardtasten und einem `?`-Hilfehinweis.
-  Mit `?` im laufenden Terminal öffnest du Lazygits eigene vollständige,
-  kontextabhängige Keymap.
-- Klare Zustände für fehlendes Binary, Terminal-Limit, verlorenes Terminal nach
-  einem Host-Neustart, schreibgeschütztes Fenster und beendeten Prozess. Bei
-  fehlendem Binary wird, wenn die Linux-Distribution erkannt wird, ein passender
-  Installationsbefehl gezeigt.
+- Fehlt ein Binary, gibt das Terminal einen Installationshinweis für die
+  erkannte Linux-Distribution aus und beendet sich mit einem klaren Fehler,
+  statt eine leere Shell zu hinterlassen.
 
-Schließen des Tabs beendet den Prozess. Sidebar einklappen, Tab- oder
-Session-Wechsel und Reload erhalten ihn; DSH verbindet den Bildschirm wieder.
-Lazygit mit `q` zu beenden lässt den Tab mit einem Knopf für einen neuen Lauf
+Schließen des Terminal-Tabs beendet den Prozess. Sidebar einklappen, Tab- oder
+Session-Wechsel und Reload erhalten ihn, weil der Terminal-Tab-Typ ihn besitzt.
+Lazygit mit `q` zu beenden lässt den normalen Terminal-Tab mit seinem Exit-Status
 stehen.
 
 ## Voraussetzungen und Grenzen
@@ -31,10 +30,7 @@ stehen.
 - DSH 0.2.2 oder 0.3.0; Node 24.9 oder neuer zum Bauen.
 - Linux x64/arm64 für die eingebetteten Binaries. Andere POSIX-Hosts können ein
   `lazygit` aus `PATH` nutzen. Windows wird noch nicht unterstützt.
-- Das Arbeitsverzeichnis der Session muss ein Git-Repository sein. Das Plugin
-  wrappt keine Git-Kommandos und ergänzt keine Aktionsknöpfe.
-- Die zehn gezeigten Tasten sind Lazygit-0.68-Defaults. Eine umbelegte
-  Lazygit-Konfiguration kann sie ändern; Lazygits eigene Hilfe ist maßgeblich.
+- Das Arbeitsverzeichnis der Session muss ein Git-Repository sein.
 - Das Plugin registriert kein Agent-Tool, keinen Prompt-Abschnitt, keine
   Einstellungen und keine Schreibroute. Die einzige Host-Route ist der
   authentifizierte, schreibgeschützte Status-Endpunkt für das Binary.

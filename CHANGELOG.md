@@ -7,11 +7,10 @@ version are this file's section for that version.
 
 ### Added
 
-- Lazygit as a right-sidebar tab in the DSH Web UI, launched in the Session
-  workspace through the terminal controller.
+- A **Lazygit** card in the right-sidebar Start guide that opens the existing
+  DSH terminal tab and runs lazygit in the Session workspace.
 - Pinned Linux x64/arm64 lazygit 0.68.0 binaries, integrity-verified at runtime,
-  with a `PATH` fallback and a clear missing-binary state.
-- Localized shortcut strip with ten defaults and a `?` help hint.
-- Terminal retention across tab/session switches and reloads, process cleanup on
-  tab close, and a single-launch marker to avoid injecting commands into a
-  recovered TUI.
+  with a `PATH` fallback and a distro install hint printed in the terminal when
+  no binary is found.
+- A `?` help hint on the card; lazygit's own contextual hints and full `?` help
+  remain inside the terminal.
