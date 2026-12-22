@@ -1,0 +1,355 @@
+/* The panel, help strip and help dialog. Theme tokens are DSH's, with
+   conservative fallbacks so a light/dark switch never leaves a fixed palette. */
+
+.dsh-lazygit {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 0;
+  padding-top: 8px;
+  color: var(--dsw-alias-label-primary, inherit);
+  font-size: 13px;
+}
+
+.dsh-lazygit-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.dsh-lazygit-screen {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  padding: 8px;
+  color: var(--dsw-alias-label-primary, #d8dde5);
+  background: var(--dsw-alias-bg-base, #111316);
+}
+
+.dsh-lazygit-screen .xterm {
+  height: 100%;
+}
+
+.dsh-lazygit-screen .xterm-viewport {
+  background: var(--dsw-alias-bg-base, #111316);
+}
+
+.dsh-lazygit-status {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  background: var(--dsw-alias-bg-layer-1, #1b1d21);
+  color: var(--dsw-alias-label-secondary, #aeb6c2);
+  border-bottom: 1px solid var(--dsw-alias-border-l1, rgba(128, 128, 128, 0.25));
+}
+
+.dsh-lazygit-error {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 8px 10px;
+  overflow-wrap: anywhere;
+  color: var(--dsw-alias-label-primary, #d8dde5);
+  background: var(--dsw-alias-bg-layer-1, #1b1d21);
+}
+
+.dsh-lazygit-state {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 0;
+  padding: 24px;
+  overflow: auto;
+  text-align: center;
+}
+
+.dsh-lazygit-state > svg {
+  color: var(--dsw-alias-label-secondary, #aeb6c2);
+}
+
+.dsh-lazygit-heading {
+  margin: 0;
+  color: var(--dsw-alias-label-primary, inherit);
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.dsh-lazygit-subheading {
+  margin: 18px 0 8px;
+  color: var(--dsw-alias-label-secondary, inherit);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.dsh-lazygit-copy {
+  max-width: 56ch;
+  margin: 0;
+  color: var(--dsw-alias-label-secondary, inherit);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.dsh-lazygit-helpbar {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-top: 1px solid var(--dsw-alias-border-l1, rgba(128, 128, 128, 0.25));
+  background: var(--dsw-alias-bg-layer-1, #1b1d21);
+}
+
+.dsh-lazygit-strip {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 1px 1px 3px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+
+.dsh-lazygit-chip {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 7px;
+  border: 1px solid var(--dsw-alias-border-l1, rgba(128, 128, 128, 0.25));
+  border-radius: 999px;
+  background: var(--dsw-alias-card-fill, rgba(128, 128, 128, 0.1));
+  color: var(--dsw-alias-label-secondary, #aeb6c2);
+  font-size: 11px;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.dsh-lazygit-keys {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 2px;
+}
+
+.dsh-lazygit kbd {
+  display: inline-block;
+  min-width: 1.35em;
+  padding: 0 4px;
+  border: 1px solid var(--dsw-alias-border-l2, rgba(128, 128, 128, 0.35));
+  border-radius: 3px;
+  background: var(--dsw-alias-bg-base, #111316);
+  color: var(--dsw-alias-label-primary, #d8dde5);
+  font-family: var(--dsh-font-family-code, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 10px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.dsh-lazygit button {
+  font: inherit;
+}
+
+.dsh-lazygit button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.dsh-lazygit button:focus-visible {
+  outline: 2px solid var(--dsw-focus-ring-color, #5b9dff);
+  outline-offset: 2px;
+}
+
+.dsh-lazygit-button {
+  padding: 4px 9px;
+  border: 1px solid var(--dsw-alias-border-l2, rgba(128, 128, 128, 0.35));
+  border-radius: 6px;
+  background: var(--dsw-alias-button-elevated-fill, var(--dsw-alias-card-fill, rgba(128, 128, 128, 0.1)));
+  color: var(--dsw-alias-label-primary, inherit);
+  font-size: 12px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.dsh-lazygit-button:hover:not(:disabled) {
+  background: var(--dsw-alias-interactive-bg-hover, var(--dsw-alias-card-fill-hover, rgba(128, 128, 128, 0.18)));
+}
+
+.dsh-lazygit-button.primary {
+  border-color: transparent;
+  background: var(--dsw-alias-button-primary-fill, #3b7ddd);
+  color: var(--dsw-alias-label-on-color, #fff);
+}
+
+.dsh-lazygit-button.primary:hover:not(:disabled) {
+  background: var(--dsw-alias-button-primary-fill, #3b7ddd);
+  filter: brightness(1.08);
+}
+
+.dsh-lazygit-question {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--dsw-alias-border-l2, rgba(128, 128, 128, 0.35));
+  border-radius: 50%;
+  background: var(--dsw-alias-card-fill, rgba(128, 128, 128, 0.1));
+  color: var(--dsw-alias-label-primary, inherit);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.dsh-lazygit-question:hover {
+  background: var(--dsw-alias-interactive-bg-hover, var(--dsw-alias-card-fill-hover, rgba(128, 128, 128, 0.18)));
+}
+
+.dsh-lazygit-command {
+  max-width: min(100%, 56ch);
+  margin: 0;
+  padding: 8px 10px;
+  overflow-x: auto;
+  border: 1px solid var(--dsw-alias-border-l1, rgba(128, 128, 128, 0.25));
+  border-radius: 6px;
+  background: var(--dsw-alias-bg-base, #111316);
+  color: var(--dsw-alias-label-primary, inherit);
+  font-family: var(--dsh-font-family-code, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 12px;
+  text-align: left;
+  white-space: pre;
+}
+
+.dsh-lazygit-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.dsh-lazygit-dialog {
+  width: min(560px, calc(100vw - 24px));
+  max-width: none;
+  max-height: min(82vh, 760px);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--dsw-alias-border-l2, rgba(128, 128, 128, 0.35));
+  border-radius: 12px;
+  background: var(--dsw-alias-bg-layer-2, #1b1d21);
+  color: var(--dsw-alias-label-primary, #d8dde5);
+  box-shadow: var(--dsw-elevation-panel, 0 16px 50px rgba(0, 0, 0, 0.35));
+}
+
+.dsh-lazygit-dialog::backdrop {
+  background: var(--dsw-alias-bg-mask-1, rgba(0, 0, 0, 0.5));
+}
+
+.dsh-lazygit-dialog-body {
+  display: flex;
+  flex-direction: column;
+  max-height: min(80vh, 740px);
+  padding: 16px;
+  overflow: auto;
+}
+
+.dsh-lazygit-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.dsh-lazygit-dialog-head .dsh-lazygit-button {
+  flex: 0 0 auto;
+}
+
+.dsh-lazygit-dialog-body > .dsh-lazygit-copy {
+  max-width: none;
+  margin-top: 8px;
+}
+
+.dsh-lazygit-keylist {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dsh-lazygit-keyrow {
+  display: grid;
+  grid-template-columns: minmax(56px, max-content) minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  color: var(--dsw-alias-label-secondary, inherit);
+  line-height: 1.55;
+}
+
+.dsh-lazygit-keyrow strong {
+  color: var(--dsw-alias-label-primary, inherit);
+  font-weight: 600;
+}
+
+.dsh-lazygit-actions {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.dsh-lazygit-action dt {
+  color: var(--dsw-alias-label-primary, inherit);
+  font-weight: 600;
+}
+
+.dsh-lazygit-action dd {
+  margin: 2px 0 0;
+  color: var(--dsw-alias-label-secondary, inherit);
+  line-height: 1.55;
+}
+
+.dsh-lazygit-dialog-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 6px;
+  padding-top: 2px;
+}
+
+.dsh-lazygit-dialog-foot .dsh-lazygit-subheading {
+  margin-top: 16px;
+}
+
+.dsh-lazygit-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .dsh-lazygit-state {
+    padding: 16px;
+  }
+
+  .dsh-lazygit-keyrow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "name": "lazygit",
+  "version": "0.68.0",
+  "license": "MIT",
+  "source": "https://github.com/jesseduffield/lazygit/releases/tag/v0.68.0",
+  "assets": {
+    "linux-x64": {
+      "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.68.0/lazygit_0.68.0_Linux_x86_64.tar.gz",
+      "archiveSha256": "a6d8b2b1e193f5a51cd69d7f33009d38842e57740a38099deb0a2865cd7c58a4",
+      "sha256": "f4d7d5dd74d9f9cd5e054b3ba5dc8eb960df62be98d457465e50643696e1eccc",
+      "size": 21880992
+    },
+    "linux-arm64": {
+      "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.68.0/lazygit_0.68.0_Linux_arm64.tar.gz",
+      "archiveSha256": "13b33efd07da18bb72728c794aafbcd5a5f6dd21ad427a235e4edf161660ccce",
+      "sha256": "72cf7d676219dd3bff9b1f1e368d2b22eb091b99f34f6de19e9a215d3ae37b56",
+      "size": 20447392
+    }
+  }
+}

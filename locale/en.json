@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Lazygit",
+    "description": "Run lazygit as a right-sidebar Git terminal in the Session workspace, with bundled Linux binaries and a shortcut help strip.",
+    "detail": "docs/DETAIL.md"
+  }
+}

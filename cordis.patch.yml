@@ -1,0 +1,6 @@
+# Bundle patch: mount the Host half. The Client half is declared in package.json
+# under dsh.client and loaded for Web profiles by the DSH client loader.
+- insert:
+    - id: dsh-lazygit
+      name: dsh-lazygit
+      config: {}
