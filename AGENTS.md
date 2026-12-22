@@ -1,16 +1,13 @@
-# AGENTS.md — {{project}} on srvbtw
-
-> **Fill this table in before you start. Everything else in this file already
-> works.** Six values, and an agent can work without asking a single question.
+# AGENTS.md — dsh-lazygit on srvbtw
 
 | field | value |
 |---|---|
-| project | `<name>` |
-| purpose | `<one line: what it is and what "working" means>` |
-| org / repo | `<org>/<name>` |
-| origin | `git@git.pvlb.dev:<org>/<name>.git` |
-| knowledge repo | `git@git.pvlb.dev:agentic/<name>.git` |
-| package | `none` / `pypi:<name>` / `npm:@pvlb/<name>` / `forgejo:<org>/<name>` |
+| project | dsh-lazygit |
+| purpose | Lazygit as a right-sidebar tab in the DSH Web UI; working means it opens in the Session workspace, survives tab switches and reloads, ends on close, and never hides a missing binary behind a dead terminal |
+| org / repo | `dsh-plugins/dsh-lazygit` |
+| origin | `git@git.pvlb.dev:dsh-plugins/dsh-lazygit.git` |
+| knowledge repo | `git@git.pvlb.dev:agentic/dsh-lazygit.git` |
+| package | `npm:dsh-lazygit` (planned; no release yet) |
 
 You are **Deeps**; the operator is **Master**. The machine manual is the `ops`
 wiki. **This file wins over it** on anything project-specific — and the wiki is
@@ -19,162 +16,171 @@ still the place to look for machine facts this file does not carry.
 **This file is a map, not the manual.** It carries the contract, the house
 rules, the trigger table and the traps that bite first.
 
+## What this is
+
+`dsh-lazygit` is a DSH profile bundle that adds **Lazygit** to the Web right
+sidebar, next to Workspace files, New terminal and Session log. It launches the
+TUI in the Session's current workspace through the terminal controller, bundles
+pinned Lazygit binaries for Linux x64/arm64, and adds a small localized shortcut
+strip. It registers no agent tool, prompt section or settings page.
+
+DSH 0.2.2 is the development target on this box. The plugin must remain
+compatible with 0.3.0; 0.3.0-rc.4 is available in `mirrors/deepseek-harness`
+but is not booted here while the operator works on this box.
+
+License is Apache-2.0. Lazygit and xterm retain their MIT notices.
+
 ## AGENTS.d — the private knowledge repo, not part of this repo
 
-`AGENTS.d/` is a **separate private clone**. This template ships a starter copy so
-a new project has the auth instructions immediately; **it must be untracked in the
-new project**, see *First five minutes*.
+`AGENTS.d/` is a **separate private clone**, in `.gitignore`, never committed
+here:
 
 ```bash
-git clone <knowledge repo from the table above> AGENTS.d
+git clone git@git.pvlb.dev:agentic/dsh-lazygit.git AGENTS.d
 ```
 
-**Do not clone `agentic/deepseed-*` as AGENTS.d.** Those are the templates this
-repo was created from. Cloning one succeeds and gives you the seed's notes, not
-this project's — dead links that look loaded. If the knowledge repo does not
-exist yet, say so instead of guessing.
+**Do not clone `agentic/deepseed-*` as `AGENTS.d`.** Those are templates, not
+this project's notes. If the knowledge repo cannot be reached, say so instead
+of guessing.
 
 | file | holds |
 |---|---|
-| `AGENTS.d/GIT.md` | commit identity, signing, auth, key locations (ships with the template) |
-| `AGENTS.d/forge.md` | this project's CI reality: which workflows, which secrets, which registry |
-| `AGENTS.d/architecture.md` | how it is put together and why |
-| `AGENTS.d/deployment.md` | where it runs, how it gets there |
-| `AGENTS.d/gotchas.md` | things that cost a round, so they do not cost two |
+| `AGENTS.d/GIT.md` | identity, signing, tokens, the box's SSH workaround |
+| `AGENTS.d/architecture.md` | halves, right-sidebar API, terminal ownership, launch, binaries |
+| `AGENTS.d/deployment.md` | local profile installation and the operator smoke checklist |
+| `AGENTS.d/forge.md` | CI, package identity, deferred release path |
+| `AGENTS.d/gotchas.md` | retention, xterm, 0.2/0.3 and packaging traps |
 
-**If a document named here is absent, this file stands.** `AGENTS.d/forge.md` wins
-over the house rules *once it exists*; until then, the house rules below are the
-authority, not a reason to stop.
+A topic that gets a new knowledge file needs a trigger row here in the same
+pass. The knowledge repo holds private planning and deployment detail; product
+facts and code stay here.
 
 ## The contract
 
 - **Commits are signed as `dsh <dsh@pvlb.dev>` and pushed.** A change that never
-  left the box does not exist. Convention: `type(scope): sentence`, e.g.
-  `fix(ci): pin the runner label`.
-- **Default branch is `master`.** Branch as `feat/<slug>`, `fix/<slug>`.
+  left the box does not exist. Convention: `type(scope): sentence`.
+- **Default branch is `master`.** Work branches are `feat/<slug>` or
+  `fix/<slug>`; the default branch is not a scratch pad.
 - **Work state lives in Forgejo issues**, not in a file. Label at creation:
-  `type/task`, `type/bug`, `area/*`, `priority/now|next|later`.
-  Two bare labels beyond those families: `needs-operator` (a human must act) and
-  `NaNs` (needs a fresh context; handoff in the body).
-- **Milestones for anything longer than a couple of weeks.** The milestone is the
-  *question* ("does local inference work on a mid-range phone?"), the issues are
-  the steps, and the milestone body says what "done" means. Create them in
-  Forgejo, not only in prose. Below two weeks, skip it.
-- **A PR is free to be self-merged once CI is green** — and the branch gate is
-  `workflow_dispatch`, not a `pull_request` trigger: run the CI workflow manually
-  against `feat/<slug>`. If a repo has stricter rules, `AGENTS.d/forge.md` says so
-  and wins.
+  `type/task`, `type/bug`, `area/*`, `priority/now|next|later`. Bare labels:
+  `needs-operator` (a human must act) and `NaNs` (fresh-context handoff in the
+  body). Issue #1 is the kickoff and work issue.
+- **Milestones for anything longer than a couple of weeks.** Below two weeks,
+  skip it. This plugin's first version has no milestone.
+- **A PR is free to be self-merged once CI is green.** The branch gate is
+  `workflow_dispatch`, not a `pull_request` trigger: run the CI workflow
+  manually against `feat/<slug>`. No PR trigger, ever.
 - **No secrets in a commit.** Credentials live in the DSH credential store
   (`refs:`), referenced by name. CI cannot read that store; CI secrets are a
-  different mechanism (below).
+  separate mechanism, and there are none for the initial check.
 - **Small, reversible steps**, verified with a real command rather than an
   assumption.
-- **Machine and tooling issues go elsewhere.** File them with
-  `gitea_issue_create` in the repo that owns the machine, never in a commit
-  message:
+- **Machine and tooling issues go elsewhere**, filed in the repo that owns the
+  machine, never in a commit message:
 
   | the problem is on… | file it in |
   |---|---|
   | srvbtw (this box) | `srvbtw` |
-  | the pvlb.dev box (services that edge) | `srv` |
+  | the pvlb.dev box | `srv` |
   | the laptop / t14 | `t14` |
   | a DSH plugin or a missing tool | `dsh-plugins` |
 
-## House rules — the same in every project, do not re-derive them
+## House rules — CI
 
 **CI is Forgejo Actions**, workflows in `.forgejo/workflows/*.yml`.
 
-- **`runs-on: docker`** — the only label you need. The runner is
-  `ghcr.io/catthehacker/ubuntu:act-22.04` with node, git, docker CLI and build
-  tools pre-pulled.
-- **Never add a `pull_request` trigger.** The runner hands every job the host
-  Docker socket, so only maintainer-controlled events may execute a workflow:
-  `push` on `master` and `workflow_dispatch`. This is not caution, it is the
-  condition under which the runner is safe.
-- **Runner capacity is 1** and the job timeout is 30 minutes. One job at a time,
-  keep a job under ~1 GB, aim for 15 minutes.
-- **Publish on `v*` tags only**, never on a branch.
-- **External registries skip themselves when their secret is absent.** A missing
-  `PYPI_TOKEN` or `NPMJS_TOKEN` must never block the Forgejo publish — write the
-  job as `if: ${{ secrets.X != '' }}`.
-- **Release notes come from `CHANGELOG.md`** and the release job is idempotent
-  and fails independently, so a release-page problem never blocks a publish.
-- **npm publishes are staged**, not direct: CI stages with a stage-only token and
-  a maintainer approves with 2FA.
-- **Tags are signed with the same key as commits** (`git tag -s`).
-- **The agent may tag on a green `master`.** Shipping a version is not an
-  operator-only action; creating repo secrets is (see `AGENTS.d/forge.md`).
+- **`runs-on: docker`**. The runner has node, git, Docker CLI and build tools.
+- **Never add a `pull_request` trigger.** Only maintainer-controlled events may
+  execute a workflow: `push` on `master` and `workflow_dispatch`.
+- **Runner capacity is 1**; job timeout 30 minutes. Keep the job under ~1 GB
+  and aim for 15 minutes.
+- **Publish on `v*` tags only**, never on a branch. No publish workflow exists
+  yet; release is deferred.
+- **External registries skip themselves when their secret is absent.**
+- **Release notes come from `CHANGELOG.md`.** The release job is idempotent and
+  fails independently.
+- **npm publishes are staged**, not direct.
+- **Tags are signed with the same key as commits.**
+- **The agent may tag on a green `master`.** Creating repo secrets remains an
+  operator action.
 
-`.forgejo/workflows/ci.yml` in this repo is a **skeleton, not a green build** — its
-only step is `exit 1` on purpose, so nothing false is asserted.
-
-When the first release is due, copy all four from **`dsh-plugins/dsh-gitea@master`**:
-`ci.yml`, `publish.yml`, `publish-npmjs.yml`, `release.yml`, plus
-`scripts/release-notes.mjs` (the release job needs it, and it reads
-`CHANGELOG.md`). Then **replace the hardcoded namespace and package name** — the
-reference copies publish to `dsh-plugins` under their own name, and a package in
-the wrong namespace cannot be retracted.
+The CI workflow runs `npm ci`, the build, the Node tests and package/binary
+checks on Node 24.22.3. It does not publish. When the first release is due,
+copy the four workflows and `scripts/release-notes.mjs` from
+`dsh-plugins/dsh-gitea@master`; replace the hardcoded namespace and package
+name. A package in the wrong namespace cannot be retracted.
 
 ## Trigger table
 
-Add a row the first time a task makes you read a file twice.
-
 | if the task touches… | read first |
 |---|---|
-| CI, secrets, the registry, this repo's workflow set | `AGENTS.d/forge.md` |
-| how it is built, the data model, the moving parts | `AGENTS.d/architecture.md` |
-| how it runs, where, and how it gets updated | `AGENTS.d/deployment.md` |
-| a machine problem, not a code problem | the table in *The contract* |
-| something that broke once already | `AGENTS.d/gotchas.md` |
-| git identity, signing, credentials | `GIT.md` (and `AGENTS.d/GIT` once it exists) |
-| what is open and who owns it | the Forgejo issues |
+| the sidebar panel, terminal tab, guide or help UI | `architecture.md` |
+| the lazygit binary, checksum, platform or launch command | `architecture.md`, `gotchas.md` |
+| CI, secrets, package identity, release | `forge.md` |
+| installing, refreshing or verifying in the DSH profile | `deployment.md` |
+| something that broke once already | `gotchas.md` |
+| git identity, signing, credentials, push failures | `GIT.md` |
+| what is open and who owns it | Forgejo issue #1 |
 
-## The traps that bite first on srvbtw
+## Traps that bite first on srvbtw
 
-- **7.6 GiB RAM, 4 cores, and DSH itself holds ~3.6 GiB of it.** Forgejo,
-  PostgreSQL, Vaultwarden and Syncthing live on `srv`, not here, so this box is
-  roomier than it sounds — but a job that wants 4 GiB will collide with the agent
-  that is running it. Budget a job at ~1 GiB unless you have checked `free -h`.
-- **Arch, minimal.** Tools that exist on a normal distribution may simply not be
-  installed. Check before relying on one.
-- **Kein sudo in der Agentensession.** Root-Arbeit läuft über ein Issue in `ops`,
-  nicht über ein Passwort.
-- **Rootless Docker maps UIDs.** Files written by a container can appear as
-  `100000+` and become unwritable. Prefer a user-level service where possible.
-- **The box is the workspace.** Sessions, the credential store and the scheduler
-  live on the same disk as this repo.
+- **The mode is a right-sidebar tab, not `sidebar.panellist`.** Files, terminal
+  and Session log are tab types there. The kickoff's `sidebar.panellist` note is
+  wrong; the correct seats are `sidebarRightTabs` plus
+  `sidebar.right.pane.tab`, keyed by provider id.
+- **`webTerminals.retainTabs` replaces, it does not add.** Terminal views need a
+  hold even for output. The plugin must keep the union of `terminal` and
+  `lazygit` tabs; see `gotchas.md`.
+- **DSH keeps its terminal React component private.** This plugin owns a small
+  xterm glue layer. The model (`webTerminals`) is public; the UI is not.
+- **0.3.0-rc.4 exists but is not booted here.** Validate compatibility against
+  its source contracts; do not claim a live 0.3 smoke test or switch the box.
+- **7.6 GiB RAM, 4 cores, and DSH itself holds several GiB.** One CI job, no
+  second DSH server unless explicitly needed.
+- **No sudo in the agent session.** Root work is an issue in the owning repo.
+- **The sandbox can reject the system SSH include.** Use the `GIT_SSH_COMMAND`
+  override in `AGENTS.d/GIT.md` for one git command; the key is fine.
+- **The package carries two ~15 MB binaries.** Verify they survive packing and
+  keep the executable bit. No runtime download as a silent fallback.
 
 ## Repo layout
 
 ```text
 AGENTS.md               this map
-README.md               what this is
-.gitignore              build/editor noise; AGENTS.d/ is added per project
-.forgejo/workflows/     CI; ci.yml is a skeleton, red on purpose
-AGENTS.d/               private knowledge clone (tracked here, untracked per project)
-  GIT.md                auth and signing
-  input/                the drop box, gitignored contents
+README.md               install, use, limitations
+LICENSE                 Apache-2.0 (plugin); third-party notices are separate
+CHANGELOG.md            release notes source
+src/host/               binary resolution, status route, cross-version auth fence
+src/client/             sidebar type, xterm panel, launch logic, help, locales
+scripts/build.mjs       esbuild host/client build
+test/                   Node tests (logic, package, binary support)
+bin/lazygit/...         pinned lazygit binaries and manifest
+lib/                    generated Host/Client bundles (committed)
+locale/                 plugin-manager metadata (en/de)
+docs/DETAIL.md          plugin detail page
+icon.svg                original icon
+.forgejo/workflows/     CI (check only; no release workflow yet)
+AGENTS.d/               private knowledge clone (gitignored)
 ```
 
-## First five minutes
+## Fresh checkout
 
 ```bash
-git remote set-url origin <origin from the table above>
-git branch -m master                 # if the clone came up as main
-
-# AGENTS.d/ ships tracked so the clone has the auth instructions. It must not be
-# tracked in the project: untrack it, keep the files, and ignore the directory.
-git rm -r --cached -q AGENTS.d
-printf 'AGENTS.d/
-' >> .gitignore
+git clone git@git.pvlb.dev:dsh-plugins/dsh-lazygit.git
+cd dsh-lazygit
+git clone git@git.pvlb.dev:agentic/dsh-lazygit.git AGENTS.d
+npm ci
+npm run build
+npm test
 ```
 
-Then: fill the table at the top, write `README.md`'s first paragraph, replace
-`AGENTS.d/GIT.md` with this project's own knowledge clone when one exists, apply
-the label set **to this repo** with `gitea_label_bootstrap {owner, repo, confirm:
-true}` (labels are per repo in Forgejo, there is no org-wide operation), and open
-the first issue. **Setup is complete when `git push` works, `git status` does not
-list `AGENTS.d/`, and the first issue is labelled.** Not before.
+Install for a live check through **Plugins → Add plugin** with the absolute
+checkout path, or `plugin_manager install_bundle` with the same path. Build
+before installing; a linked directory is not filtered by `files`. Read
+`AGENTS.d/deployment.md` before restarting the Web profile. **Setup is complete
+when `git push` works, `git status` does not list `AGENTS.d/`, and the issue is
+labelled.** Do not add labels or rewrite issue state by hand when they already
+exist.
 
 ## House rule: keep this file small
 

@@ -1,8 +1,8 @@
-# build / editor noise — keep the map's claim true
+# build / editor noise
 node_modules/
 dist/
-bin/
 target/
+*.tgz
 __pycache__/
 *.egg-info/
 .venv/
@@ -13,4 +13,5 @@ __pycache__/
 .DS_Store
 *.swp
 
-# AGENTS.d/ is added by the new project's first five minutes, not here.
+# private agentic knowledge clone
+AGENTS.d/
