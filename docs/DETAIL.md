@@ -27,7 +27,8 @@ Quitting lazygit leaves the normal terminal tab visible with its exit state.
 
 - DSH 0.2.2 line or 0.3.0; Node 24.9 or newer when building.
 - Linux x64/arm64 for the bundled binaries. Other POSIX hosts can use a lazygit
-  found on `PATH`. Windows is not supported yet.
+  found on `PATH`. Windows is not supported yet; the README describes the fork
+  route for a Windows port.
 - The Session working directory must be a Git repository.
 - The plugin registers no agent tool, prompt section, setting or write route.
   The Host's only route is the authenticated read-only binary-status endpoint.

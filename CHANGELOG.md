@@ -3,9 +3,13 @@
 All notable changes to this project are documented here. Release notes for a
 version are this file's section for that version.
 
-## Unreleased
+## [0.1.0] - 2026-12-23
 
-### Added
+### Initial release
+
+Initial public release of the Lazygit card for DeepSeek Harness.
+
+#### Added
 
 - A **Lazygit** card in the right-sidebar Start guide that opens the existing
   DSH terminal tab and runs lazygit in the Session workspace.

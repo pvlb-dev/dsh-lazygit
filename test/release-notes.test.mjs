@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import test from 'node:test'
+
+import { buildRelease } from '../scripts/release-notes.mjs'
+
+const changelog = readFileSync(new URL('../CHANGELOG.md', import.meta.url), 'utf8')
+
+test('the 0.1.0 changelog produces release notes', () => {
+  const release = buildRelease(changelog, '0.1.0')
+  assert.equal(release.tag_name, 'v0.1.0')
+  assert.equal(release.name, 'v0.1.0 — Initial release')
+  assert.equal(release.prerelease, false)
+  assert.match(release.body, /A \*\*Lazygit\*\* card/)
+  assert.match(release.body, /dsh plugin --profile web add dsh-lazygit@0\.1\.0/)
+  assert.doesNotMatch(release.body, /Fork release/)
+})
+
+test('a version without a changelog section still produces a release', () => {
+  const release = buildRelease(changelog, '9.9.9')
+  assert.equal(release.tag_name, 'v9.9.9')
+  assert.match(release.body, /Release of dsh-lazygit 9\.9\.9/)
+  assert.doesNotMatch(release.name, /Release of/)
+})
