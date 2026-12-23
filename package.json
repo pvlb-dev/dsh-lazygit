@@ -58,7 +58,8 @@
     "build": "node scripts/build.mjs",
     "test": "node --test test/*.test.mjs",
     "verify:package": "node scripts/check-package.mjs",
-    "check": "npm run build && node --check lib/index.js && node --check lib/client.js && npm test && npm run verify:package"
+    "test:leaks": "node scripts/leak-scan.mjs",
+    "check": "npm run build && node --check lib/index.js && node --check lib/client.js && npm test && npm run verify:package && npm run test:leaks"
   },
   "devDependencies": {
     "esbuild": "^0.28.2"
@@ -70,5 +71,8 @@
     "lazygit",
     "git",
     "terminal"
-  ]
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
 }

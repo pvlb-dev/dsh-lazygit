@@ -14,25 +14,43 @@ lives in the separate `agentic/dsh-lazygit` repo, cloned as `AGENTS.d/`.
   compatibility reference.
 - Node 24 or newer for development and building.
 - Linux x64 or arm64 for the bundled binaries. Other POSIX hosts can use a
-  `lazygit` found on `PATH`; Windows is not supported.
+  `lazygit` found on `PATH`; Windows is not supported (see [Windows](#windows)).
 - The terminal controller and right sidebar (normal DSH Web), and a Session
   whose working directory is a Git repository.
 
 ## Install
 
-Build first, then install the absolute checkout directory through the DSH
-plugin manager:
+From the public npm registry:
+
+```bash
+dsh plugin --profile web add dsh-lazygit
+```
+
+Or use **Plugins → Add plugin** with `dsh-lazygit`. Reload the DSH page once
+after the first install so the Web client loads the new module.
+
+For development, build the checkout and install its absolute directory:
 
 ```bash
 npm ci
 npm run build
 ```
 
-In DSH use **Plugins → Add plugin** and enter the absolute path, or call
+Then use **Plugins → Add plugin** with the absolute path, or call
 `plugin_manager` with `install_bundle` and the same path. The generated `lib/`
 is committed, so a published package does not need a build at install time.
-The plugin has no install scripts and downloads nothing at runtime. Reload the
-DSH page once after the first install so the Web client loads the new module.
+The plugin has no install scripts and downloads nothing at runtime.
+
+## Windows
+
+Windows is not supported in this release. The bundled binaries are Linux only
+and the launcher uses a POSIX shell; there is no Windows hardware or CI here to
+verify a port.
+
+If you need Windows, fork the repository and own that port. Use a distinct
+package name such as `dsh-lazygit-win`, add Windows CI and tests, and keep the
+Apache-2.0 licence and third-party notices. OS-independent improvements are
+welcome back upstream; unverified Windows code is not merged into this package.
 
 ## Use
 
@@ -72,7 +90,9 @@ and SHA-256 manifest. `npm run check` builds, tests, checks syntax and verifies
 the package contents.
 
 CI runs on Forgejo Actions on `master` and through manual dispatch; there is no
-`pull_request` trigger. Publishing is deferred.
+`pull_request` trigger. Signed `v*` tags run the publish workflows: the package
+is staged on npmjs for maintainer approval, published to the Forgejo registry,
+and attached to a Forgejo release. See `.forgejo/workflows/`.
 
 ## License
 

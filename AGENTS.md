@@ -7,7 +7,7 @@
 | org / repo | `dsh-plugins/dsh-lazygit` |
 | origin | `git@git.pvlb.dev:dsh-plugins/dsh-lazygit.git` |
 | knowledge repo | `git@git.pvlb.dev:agentic/dsh-lazygit.git` |
-| package | `npm:dsh-lazygit` (planned; no release yet) |
+| package | `npm:dsh-lazygit` |
 
 You are **Deeps**; the operator is **Master**. The machine manual is the `ops`
 wiki. **This file wins over it** on anything project-specific — and the wiki is
@@ -49,7 +49,7 @@ of guessing.
 | `AGENTS.d/GIT.md` | identity, signing, tokens, the box's SSH workaround |
 | `AGENTS.d/architecture.md` | halves, guide/launcher handoff, terminal ownership, binaries |
 | `AGENTS.d/deployment.md` | local profile installation and the operator smoke checklist |
-| `AGENTS.d/forge.md` | CI, package identity, deferred release path |
+| `AGENTS.d/forge.md` | CI, package identity, publish and release secrets |
 | `AGENTS.d/gotchas.md` | terminal-ownership trap, 0.2/0.3 and packaging traps |
 
 A topic that gets a new knowledge file needs a trigger row here in the same
@@ -65,15 +65,15 @@ facts and code stay here.
 - **Work state lives in Forgejo issues**, not in a file. Label at creation:
   `type/task`, `type/bug`, `area/*`, `priority/now|next|later`. Bare labels:
   `needs-operator` (a human must act) and `NaNs` (fresh-context handoff in the
-  body). Issue #1 is the kickoff and work issue.
+  body). Issue #1 was the kickoff; current work lives in the open issues.
 - **Milestones for anything longer than a couple of weeks.** Below two weeks,
   skip it. This plugin's first version has no milestone.
 - **A PR is free to be self-merged once CI is green.** The branch gate is
   `workflow_dispatch`, not a `pull_request` trigger: run the CI workflow
   manually against `feat/<slug>`. No PR trigger, ever.
 - **No secrets in a commit.** Credentials live in the DSH credential store
-  (`refs:`), referenced by name. CI cannot read that store; CI secrets are a
-  separate mechanism, and there are none for the initial check.
+  (`refs:`), referenced by name. CI cannot read that store; release secrets live
+  in Forgejo repository/runner secrets and are never committed.
 - **Small, reversible steps**, verified with a real command rather than an
   assumption.
 - **Machine and tooling issues go elsewhere**, filed in the repo that owns the
@@ -95,8 +95,8 @@ facts and code stay here.
   execute a workflow: `push` on `master` and `workflow_dispatch`.
 - **Runner capacity is 1**; job timeout 30 minutes. Keep the job under ~1 GB
   and aim for 15 minutes.
-- **Publish on `v*` tags only**, never on a branch. No publish workflow exists
-  yet; release is deferred.
+- **Publish on `v*` tags only**, never on a branch. The four workflows are
+  `ci`, `publish`, `publish-npmjs` and `release`.
 - **External registries skip themselves when their secret is absent.**
 - **Release notes come from `CHANGELOG.md`.** The release job is idempotent and
   fails independently.
@@ -105,11 +105,13 @@ facts and code stay here.
 - **The agent may tag on a green `master`.** Creating repo secrets remains an
   operator action.
 
-The CI workflow runs `npm ci`, the build, the Node tests and package/binary
-checks on Node 24.22.3. It does not publish. When the first release is due,
-copy the four workflows and `scripts/release-notes.mjs` from
-`dsh-plugins/dsh-gitea@master`; replace the hardcoded namespace and package
-name. A package in the wrong namespace cannot be retracted.
+The CI workflow runs `npm ci`, the build, the Node tests, package/binary checks
+and the leak scan on Node 24.22.3. Signed `v*` tags run the release workflows:
+the package is staged on npmjs for maintainer 2FA approval, published to the
+Forgejo npm registry via the authorized integration (or `NPM_TOKEN` fallback),
+and attached to a Forgejo release whose notes come from `CHANGELOG.md`. The tag
+must equal `v<package version>`; the package name is fixed as `dsh-lazygit`. A
+package in the wrong namespace cannot be retracted.
 
 ## Trigger table
 
@@ -121,7 +123,7 @@ name. A package in the wrong namespace cannot be retracted.
 | installing, refreshing or verifying in the DSH profile | `deployment.md` |
 | something that broke once already | `gotchas.md` |
 | git identity, signing, credentials, push failures | `GIT.md` |
-| what is open and who owns it | Forgejo issue #1 |
+| what is open and who owns it | the open Forgejo issues |
 
 ## Traps that bite first on srvbtw
 
@@ -152,13 +154,15 @@ CHANGELOG.md            release notes source
 src/host/               binary resolution, status route, cross-version auth fence
 src/client/             guide card, transient launcher, command, status, locales
 scripts/build.mjs       esbuild host/client build
+scripts/leak-scan.mjs   public-tree path/secret scan
+scripts/release-notes.mjs  release payload from CHANGELOG.md
 test/                   Node tests (logic, package, binary support)
 bin/lazygit/...         pinned lazygit binaries and manifest
 lib/                    generated Host/Client bundles (committed)
 locale/                 plugin-manager metadata (en/de)
 docs/DETAIL.md          plugin detail page
 icon.svg                original icon
-.forgejo/workflows/     CI (check only; no release workflow yet)
+.forgejo/workflows/     ci, Forgejo publish, staged npmjs publish, release notes
 AGENTS.d/               private knowledge clone (gitignored)
 ```
 

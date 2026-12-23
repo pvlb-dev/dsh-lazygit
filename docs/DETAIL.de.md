@@ -29,7 +29,8 @@ stehen.
 
 - DSH 0.2.2 oder 0.3.0; Node 24.9 oder neuer zum Bauen.
 - Linux x64/arm64 für die eingebetteten Binaries. Andere POSIX-Hosts können ein
-  `lazygit` aus `PATH` nutzen. Windows wird noch nicht unterstützt.
+  `lazygit` aus `PATH` nutzen. Windows wird noch nicht unterstützt; die README
+  beschreibt den Fork-Weg für einen Windows-Port.
 - Das Arbeitsverzeichnis der Session muss ein Git-Repository sein.
 - Das Plugin registriert kein Agent-Tool, keinen Prompt-Abschnitt, keine
   Einstellungen und keine Schreibroute. Die einzige Host-Route ist der
