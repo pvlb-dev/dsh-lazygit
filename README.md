@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/lazygit.png" alt="dsh-lazygit icon: a carved G on a wooden plaque with an orca and Git branch marks" width="96" height="96">
+<img src="assets/lazygit-icon.png" alt="dsh-lazygit icon: a carved G on a wooden plaque with an orca and Git branch marks" width="96" height="96">
 
 # dsh-lazygit
 
@@ -29,8 +29,9 @@ The core terminal plugin owns rendering, window holds, reconnect and cleanup.
 > the terminal you already have and runs the Git TUI in it. The Agent does not
 > control that terminal; the plugin registers no agent tool.
 
-**Status:** `0.2.0` is the current release. It adds the info tab, the G-plaque
-card mark, lazygit 0.69.0 and the disabled bundled lazygit updater.
+**Status:** `0.2.1` is the current release. It fixes the oversized plugin icon
+from 0.2.0; the info tab, G-plaque card mark, lazygit 0.69.0 and disabled
+bundled lazygit updater are included.
 
 The agent contract is [`AGENTS.md`](AGENTS.md). Private operational knowledge
 lives in the separate `agentic/dsh-lazygit` repo, cloned as `AGENTS.d/`.

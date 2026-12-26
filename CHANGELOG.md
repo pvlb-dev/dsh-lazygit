@@ -3,6 +3,16 @@
 All notable changes to this project are documented here. Release notes for a
 version are this file's section for that version.
 
+## [0.2.1] - 2026-12-26
+
+### Scaled plugin icon
+
+#### Fixed
+
+- Ship a 256x256 PNG under DSH's 256 KiB plugin icon limit for plugin metadata
+  and the README top. The 780px plaque remains the source asset, and the card
+  keeps its 96px mark. This clears the 0.2.0 profile-page icon metadata error.
+
 ## [0.2.0] - 2026-12-26
 
 ### Info tab, lazygit 0.69.0 and updater guard

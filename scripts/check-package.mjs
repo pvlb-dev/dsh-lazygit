@@ -39,6 +39,7 @@ for (const required of [
   'THIRD_PARTY_NOTICES.md',
   'cordis.patch.yml',
   'assets/lazygit.png',
+  'assets/lazygit-icon.png',
   'assets/lazygit-mark.png',
   'assets/lazygit_hero.jpeg',
   'icon.svg',
@@ -74,6 +75,10 @@ for (const [key, entry] of Object.entries(manifest.assets)) {
   assert.equal(binary.readUInt16LE(18), expectedMachine[key], `${key} has the wrong ELF machine`)
   assert.equal(createHash('sha256').update(binary).digest('hex'), entry.sha256, `${key} checksum differs`)
 }
+
+assert.equal(packageJson.exports?.['./icon'], packageJson.icon, 'the ./icon export must match the package icon')
+const iconFile = readFileSync(join(root, packageJson.icon.replace(/^\.\//u, '')))
+assert.ok(iconFile.length <= 256 * 1024, 'the package icon must stay within the DSH 256 KiB limit')
 
 const client = readFileSync(join(root, 'lib', 'client.js'), 'utf8')
 assert.match(client, /window\.__ModuleLoader__\.load\(\{/u)

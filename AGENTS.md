@@ -145,6 +145,11 @@ package in the wrong namespace cannot be retracted.
   override in `AGENTS.d/GIT.md` for one git command; the key is fine.
 - **The package carries two ~20 MB binaries.** Verify they survive packing and
   keep the executable bit. No runtime download as a silent fallback.
+- **DSH limits the plugin metadata icon to 256 KiB.** `assets/lazygit-icon.png`
+  (256x256) is the package icon and README top; `assets/lazygit.png` is only the
+  source plaque, and `assets/lazygit-mark.png` is the card mark. The package
+  check guards the limit. The 0.2.0 profile-page failure came from using the
+  full 862 KB plaque as the metadata icon.
 - **Keep lazygit's updater disabled for the bundled binary.** The launcher
   passes `bin/lazygit/lazygit-override.yml` through `--override-config-file`;
   it disables update checks and the status update key while preserving the
@@ -174,7 +179,7 @@ bin/lazygit/...         pinned lazygit binaries and manifest
 lib/                    generated Host/Client bundles (committed)
 locale/                 plugin-manager metadata (en/de)
 docs/DETAIL.md          plugin detail page
-assets/                 README plaque logo and hero banner (packaged)
+assets/                 base plaque, scaled icons and hero (packaged)
 icon.svg                original glyph fallback
 .forgejo/workflows/     ci, Forgejo publish, staged npmjs publish, release notes
 AGENTS.d/               private knowledge clone (gitignored)
