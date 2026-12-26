@@ -81,6 +81,22 @@ assert.equal(packageJson.exports?.['./icon'], packageJson.icon, 'the ./icon expo
 const iconFile = readFileSync(join(root, packageJson.icon.replace(/^\.\//u, '')))
 assert.ok(iconFile.length <= 256 * 1024, 'the package icon must stay within the DSH 256 KiB limit')
 
+assert.equal(
+  packageJson.repository?.url,
+  'git+https://github.com/pvlb-dev/dsh-lazygit.git',
+  'the npm repository must resolve to the GitHub mirror',
+)
+assert.ok(
+  Array.isArray(packageJson.keywords) && packageJson.keywords.includes('dsh-plugin'),
+  'the dsh-plugin keyword is required',
+)
+const readme = readFileSync(join(root, 'README.md'), 'utf8')
+assert.match(
+  readme,
+  /This project authorizes \[DSH Plugin\]\(https:\/\/dsh-plugin\.org\/\) to list this repository and display its plugin information\./u,
+  'the README listing statement is required',
+)
+
 const client = readFileSync(join(root, 'lib', 'client.js'), 'utf8')
 assert.match(client, /window\.__ModuleLoader__\.load\(\{/u)
 assert.match(client, /id: "dsh-lazygit"/u)

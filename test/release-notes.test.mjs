@@ -16,6 +16,16 @@ test('the 0.1.0 changelog produces release notes', () => {
   assert.doesNotMatch(release.body, /Fork release/)
 })
 
+test('the 0.2.2 changelog produces release notes', () => {
+  const release = buildRelease(changelog, '0.2.2')
+  assert.equal(release.tag_name, 'v0.2.2')
+  assert.equal(release.name, 'v0.2.2 — DSH Plugin listing and README polish')
+  assert.equal(release.prerelease, false)
+  assert.match(release.body, /DSH Plugin Marketplace listing statement/)
+  assert.match(release.body, /Point the npm `repository` field at the GitHub mirror/)
+  assert.match(release.body, /dsh plugin --profile web add dsh-lazygit@0\.2\.2/)
+})
+
 test('the 0.2.1 changelog produces release notes', () => {
   const release = buildRelease(changelog, '0.2.1')
   assert.equal(release.tag_name, 'v0.2.1')

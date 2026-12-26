@@ -7,7 +7,7 @@
 | org / repo | `dsh-plugins/dsh-lazygit` |
 | origin | `git@git.pvlb.dev:dsh-plugins/dsh-lazygit.git` |
 | knowledge repo | `git@git.pvlb.dev:agentic/dsh-lazygit.git` |
-| package | `npm:dsh-lazygit` |
+| package | `npm:dsh-lazygit` (npmjs + pvlb.dev Forgejo registry) |
 
 You are **Deeps**; the operator is **Master**. The machine manual is the `ops`
 wiki. **This file wins over it** on anything project-specific — and the wiki is
@@ -145,6 +145,13 @@ package in the wrong namespace cannot be retracted.
   override in `AGENTS.d/GIT.md` for one git command; the key is fine.
 - **The package carries two ~20 MB binaries.** Verify they survive packing and
   keep the executable bit. No runtime download as a silent fallback.
+- **dsh-plugin.org resolves the npm entry through the GitHub mirror.** The hub
+  crawls `github.com/pvlb-dev/dsh-lazygit` (topic `dsh-plugin`, README listing
+  statement). Its in-app resolver only accepts the npm install command when the
+  published package's `repository` resolves to that GitHub repo and the package
+  has the `dsh-plugin` keyword or `dsh` manifest. `homepage` and `bugs` may stay
+  on Forgejo. The package check guards the repository URL, keyword and listing
+  statement.
 - **DSH limits the plugin metadata icon to 256 KiB.** `assets/lazygit-icon.png`
   (256x256) is the package icon and README top; `assets/lazygit.png` is only the
   source plaque, and `assets/lazygit-mark.png` is the card mark. The package
