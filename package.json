@@ -1,6 +1,6 @@
 {
   "name": "dsh-lazygit",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Start lazygit in an existing DeepSeek Harness terminal from the right-sidebar Start guide, with bundled Linux binaries and an info tab.",
   "type": "module",
   "main": "lib/index.js",
@@ -31,7 +31,7 @@
   "homepage": "https://git.pvlb.dev/dsh-plugins/dsh-lazygit#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://git.pvlb.dev/dsh-plugins/dsh-lazygit.git"
+    "url": "git+https://github.com/pvlb-dev/dsh-lazygit.git"
   },
   "bugs": {
     "url": "https://git.pvlb.dev/dsh-plugins/dsh-lazygit/issues"

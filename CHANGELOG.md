@@ -3,9 +3,11 @@
 All notable changes to this project are documented here. Release notes for a
 version are this file's section for that version.
 
-## Unreleased
+## [0.2.2] - 2026-12-26
 
-### Documentation
+### DSH Plugin listing and README polish
+
+#### Documentation
 
 - Add a real DSH Web screenshot to the README showing the Lazygit terminal
   beside the Agent conversation.
@@ -14,6 +16,12 @@ version are this file's section for that version.
   info-icon wording with text.
 - Link the pvlb.dev home repo and the automatic GitHub mirror in the README
   header.
+- Add the required DSH Plugin Marketplace listing statement to the README.
+
+#### Changed
+
+- Point the npm `repository` field at the GitHub mirror so dsh-plugin.org can
+  resolve the npm install entry. `homepage` and `bugs` remain on Forgejo.
 
 ## [0.2.1] - 2026-12-26
 

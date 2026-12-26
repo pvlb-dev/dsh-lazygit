@@ -32,9 +32,9 @@ from the right sidebar's Start guide. The card opens a normal terminal tab in
 the current Session's workspace, runs lazygit there and names the tab Lazygit.
 The core terminal plugin owns rendering, window holds, reconnect and cleanup.
 
-**Status:** `0.2.1` is the current release. It fixes the oversized plugin icon
-from 0.2.0; the info tab, G-plaque card mark, lazygit 0.69.0 and disabled
-bundled lazygit updater are included.
+**Status:** `0.2.2` is the current release. It contains the 0.2.1 icon fix, the
+README screenshot and repo links, and the DSH Plugin listing; npm's repository
+metadata points at the GitHub mirror.
 
 When [dsh-lazyvim](https://git.pvlb.dev/dsh-plugins/dsh-lazyvim) is installed it
 shadows this standalone card with one **LazyVim | Lazygit** capsule and uses
@@ -185,6 +185,10 @@ The repository ships the four-workflow release layout in
 The tag must equal `v<package.json version>`. Release notes come from
 `CHANGELOG.md`; the `release.yml` job is idempotent. No workflow uses a
 `pull_request` trigger.
+
+## DSH Plugin listing
+
+This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display its plugin information.
 
 ## License
 
