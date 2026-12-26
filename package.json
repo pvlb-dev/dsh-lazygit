@@ -34,7 +34,7 @@
     "url": "git+https://github.com/pvlb-dev/dsh-lazygit.git"
   },
   "bugs": {
-    "url": "https://git.pvlb.dev/dsh-plugins/dsh-lazygit/issues"
+    "url": "https://github.com/pvlb-dev/dsh-lazygit/issues"
   },
   "icon": "./assets/lazygit-icon.png",
   "engines": {
