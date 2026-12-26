@@ -145,11 +145,13 @@ package in the wrong namespace cannot be retracted.
   override in `AGENTS.d/GIT.md` for one git command; the key is fine.
 - **The package carries two ~20 MB binaries.** Verify they survive packing and
   keep the executable bit. No runtime download as a silent fallback.
-- **lazygit's own updater corrupts the pinned bundle.** The TUI can replace its
-  own executable in place; the Host then rejects the SHA-256 and the launcher
-  falls back. Do not click the TUI update in the bundled binary; update the
-  plugin to move to a newer bundled lazygit. The info tab shows the delivered
-  plugin and bundled lazygit versions from build-time constants.
+- **Keep lazygit's updater disabled for the bundled binary.** The launcher
+  passes `bin/lazygit/lazygit-override.yml` through `--override-config-file`;
+  it disables update checks and the status update key while preserving the
+  user's config files. Clicking a TUI update would replace the pinned binary
+  and the Host would reject the SHA-256. Update the plugin to move to a newer
+  bundled lazygit; the `PATH` fallback is not guarded. The info tab shows the
+  delivered plugin and bundled lazygit versions from build-time constants.
 - **The standalone guide card registers at slot priority 1.** A combined suite
   card (dsh-lazyvim) uses the default priority 0 for the same `dsh-lazygit`
   guide key and must shadow it. Do not register at 0; the two registrations

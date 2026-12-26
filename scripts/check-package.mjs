@@ -49,6 +49,7 @@ for (const required of [
   'lib/index.js',
   'lib/client.js',
   'bin/lazygit/manifest.json',
+  'bin/lazygit/lazygit-override.yml',
   `bin/lazygit/${manifest.version}/LICENSE`,
   `bin/lazygit/${manifest.version}/linux-x64/lazygit`,
   `bin/lazygit/${manifest.version}/linux-arm64/lazygit`,

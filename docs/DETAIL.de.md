@@ -20,6 +20,10 @@ zeigen die aktuellen Tasten.
 - Eingebettete **Lazygit-0.69.0-Binaries** für Linux x64 und arm64. Der Host
   prüft SHA-256 und Ausführbarkeit; der Launcher bevorzugt dieses Binary und
   fällt auf `lazygit` aus `PATH` zurück. Zur Laufzeit wird nichts heruntergeladen.
+- Für das gebündelte Binary deaktiviert eine Override-Konfiguration die
+  Update-Prüfungen und die Update-Taste von lazygit, damit die TUI die geprüfte
+  Datei nicht ersetzen kann. Die lazygit-Konfiguration des Nutzers wird vorher
+  geladen.
 - Fehlt ein Binary, gibt das Terminal einen Installationshinweis für die
   erkannte Linux-Distribution aus und beendet sich mit einem klaren Fehler,
   statt eine leere Shell zu hinterlassen.

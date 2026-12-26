@@ -18,6 +18,9 @@ hint; lazygit's bottom line and its own `?` keymap show the current shortcuts.
 - Pinned **lazygit 0.69.0** binaries for Linux x64 and arm64. The Host verifies
   each binary's SHA-256 and executable mode; the launcher prefers it and falls
   back to `lazygit` on `PATH`. Nothing is downloaded at runtime.
+- For the bundled binary, an override config disables lazygit's own update
+  checks and status update key, so the TUI cannot replace the checksummed file.
+  The user's lazygit config still loads first.
 - If no binary is available, the terminal prints an install hint for the detected
   Linux distribution and exits with a clear error instead of leaving an empty
   shell.
