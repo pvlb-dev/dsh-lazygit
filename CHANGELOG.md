@@ -3,6 +3,13 @@
 All notable changes to this project are documented here. Release notes for a
 version are this file's section for that version.
 
+## Unreleased
+
+### Documentation
+
+- Clarify that dsh-lazyvim 0.3.0+ embeds its own Lazygit half and lazygit
+  binaries; this standalone bundle is for Git-only profiles.
+
 ## [0.2.2] - 2026-12-26
 
 ### DSH Plugin listing and README polish

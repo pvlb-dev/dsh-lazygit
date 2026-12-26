@@ -36,9 +36,11 @@ The core terminal plugin owns rendering, window holds, reconnect and cleanup.
 README screenshot and repo links, and the DSH Plugin listing; npm's repository
 metadata points at the GitHub mirror.
 
-When [dsh-lazyvim](https://git.pvlb.dev/dsh-plugins/dsh-lazyvim) is installed it
-shadows this standalone card with one **LazyVim | Lazygit** capsule and uses
-dsh-lazygit for the Git half; this bundle still owns its pinned lazygit binary.
+When [dsh-lazyvim](https://git.pvlb.dev/dsh-plugins/dsh-lazyvim) 0.3.0+ is
+installed it embeds its own Lazygit integration and pinned lazygit binaries.
+This standalone bundle is for Git-only profiles: keep it disabled alongside
+dsh-lazyvim. If both are selected, the combined **LazyVim | Lazygit** card
+shadows this standalone card.
 
 ## What you get
 
