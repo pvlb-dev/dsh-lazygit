@@ -3,6 +3,15 @@
 All notable changes to this project are documented here. Release notes for a
 version are this file's section for that version.
 
+## Unreleased
+
+### Documentation
+
+- Clarify that dsh-lazyvim 0.3.0+ embeds its own Lazygit half and lazygit
+  binaries; this standalone bundle is for Git-only profiles.
+- Point the README issue link and npm `bugs` URL at GitHub, and remove the
+  incorrect home-repo issue-routing statement. Forgejo registration is closed.
+
 ## [0.2.2] - 2026-12-26
 
 ### DSH Plugin listing and README polish

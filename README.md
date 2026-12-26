@@ -7,11 +7,11 @@
 <sup><i>or: the Git TUI in the terminal you already have</i></sup>
 
 <a href="https://git.pvlb.dev/dsh-plugins/dsh-lazygit"><img src="https://pvlb.dev/static/img/favicon.svg" width="16" height="16" alt="" /> Home repo - https://git.pvlb.dev/dsh-plugins/dsh-lazygit</a><br>
-<small>GitHub mirror (automatic): <a href="https://github.com/pvlb-dev/dsh-lazygit" target="_blank" rel="noreferrer">https://github.com/pvlb-dev/dsh-lazygit</a> · issues and pull requests belong on the home repo.</small>
+<small>GitHub mirror (automatic): <a href="https://github.com/pvlb-dev/dsh-lazygit" target="_blank" rel="noreferrer">https://github.com/pvlb-dev/dsh-lazygit</a>.</small>
 
 **Lazygit in the DSH core terminal. One card opens a normal terminal tab in the Session workspace.**
 
-[Issues](https://git.pvlb.dev/dsh-plugins/dsh-lazygit/issues) · [Releases](https://git.pvlb.dev/dsh-plugins/dsh-lazygit/releases) · [Install](#install) · [Use](#use) · [Info and licenses](#info-and-licenses) · [Development](#development)
+[Issues](https://github.com/pvlb-dev/dsh-lazygit/issues) · [Releases](https://git.pvlb.dev/dsh-plugins/dsh-lazygit/releases) · [Install](#install) · [Use](#use) · [Info and licenses](#info-and-licenses) · [Development](#development)
 
 [![license](https://img.shields.io/badge/license-Apache--2.0-8b5cf6?style=flat-square)](LICENSE)
 [![package](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fgit.pvlb.dev%2Fdsh-plugins%2Fdsh-lazygit%2Fraw%2Fbranch%2Fmaster%2Fpackage.json&query=%24.version&label=package&color=f04e6e&style=flat-square)](https://git.pvlb.dev/dsh-plugins/dsh-lazygit/releases)
@@ -36,9 +36,11 @@ The core terminal plugin owns rendering, window holds, reconnect and cleanup.
 README screenshot and repo links, and the DSH Plugin listing; npm's repository
 metadata points at the GitHub mirror.
 
-When [dsh-lazyvim](https://git.pvlb.dev/dsh-plugins/dsh-lazyvim) is installed it
-shadows this standalone card with one **LazyVim | Lazygit** capsule and uses
-dsh-lazygit for the Git half; this bundle still owns its pinned lazygit binary.
+When [dsh-lazyvim](https://git.pvlb.dev/dsh-plugins/dsh-lazyvim) 0.3.0+ is
+installed it embeds its own Lazygit integration and pinned lazygit binaries.
+This standalone bundle is for Git-only profiles: keep it disabled alongside
+dsh-lazyvim. If both are selected, the combined **LazyVim | Lazygit** card
+shadows this standalone card.
 
 ## What you get
 
