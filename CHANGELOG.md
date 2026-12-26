@@ -15,7 +15,10 @@ version are this file's section for that version.
   README restyle. The standalone card now shows the G plaque mark.
 - Update the bundled lazygit to 0.69.0 for Linux x64 and arm64, verified against
   the official release checksums. The info tab shows the delivered plugin and
-  lazygit versions; lazygit's own in-place updater is documented as unsupported.
+  lazygit versions.
+- Disable lazygit's own update checks and status update key for the bundled
+  binary through an override config. The user's config files still load and the
+  Host checksum stays strict; the `PATH` fallback is untouched.
 
 ## [0.1.0] - 2026-12-23
 

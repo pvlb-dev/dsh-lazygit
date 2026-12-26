@@ -101,10 +101,13 @@ Closing the terminal tab ends the process; hiding the sidebar, switching tabs or
 Sessions and reloading the page keep it, and DSH reconnects the screen. Quitting
 lazygit leaves the normal terminal tab visible with its exit state.
 
-The bundled binary is checksum-pinned. Do not accept lazygit's own in-TUI
-update on it: it replaces the bundled file and the Host rejects the changed
-checksum on its next start. Update the plugin to move to a newer bundled
-lazygit, or use a separate lazygit on `PATH`.
+For the bundled binary the launcher adds lazygit's `--override-config-file`
+with a small package config that sets `update.method: never`, `update.days: 0`
+and unbinds the status update key. The user's own global, repository and
+`.git/lazygit.yml` config still load; this layer only disables lazygit's
+updater. The Host still verifies the pinned SHA-256, so update the plugin to
+move to a newer bundled lazygit. A separate lazygit on `PATH` keeps its normal
+update behavior.
 
 The Host picks the verified bundled binary and the launcher falls back to
 `lazygit` on `PATH`. If neither exists, the terminal prints a distro install
@@ -125,7 +128,7 @@ the right sidebar. The page contains only the **About dsh-lazygit** card:
 - the delivered plugin and bundled lazygit versions;
 - links to **Lazygit** and **dsh-lazygit**;
 - a notice that this is not the lazygit project, plus a note that the bundled
-  binary is checksum-pinned and should be updated through the plugin;
+  updater is disabled and lazygit is updated through the plugin;
 - license links for the plugin (Apache-2.0) and lazygit (MIT).
 
 The bundled executable's licence is also available in
