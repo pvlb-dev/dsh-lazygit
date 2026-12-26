@@ -1,6 +1,6 @@
 {
   "name": "dsh-lazygit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Start lazygit in an existing DeepSeek Harness terminal from the right-sidebar Start guide, with bundled Linux binaries and an info tab.",
   "type": "module",
   "main": "lib/index.js",

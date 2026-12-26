@@ -3,9 +3,11 @@
 All notable changes to this project are documented here. Release notes for a
 version are this file's section for that version.
 
-## Unreleased
+## [0.2.0] - 2026-12-26
 
-### Added
+### Info tab, lazygit 0.69.0 and updater guard
+
+#### Added
 
 - An **info segment** on the standalone Lazygit guide card. Its `ⓘ` opens a
   right-sidebar **Lazygit info** tab with the About text, project links,
@@ -13,9 +15,15 @@ version are this file's section for that version.
   1 so a combined suite card can shadow it without a registration clash.
 - Branding assets: the wooden G plaque and the cabin/orca README hero, plus the
   README restyle. The standalone card now shows the G plaque mark.
+
+#### Changed
+
 - Update the bundled lazygit to 0.69.0 for Linux x64 and arm64, verified against
   the official release checksums. The info tab shows the delivered plugin and
   lazygit versions.
+
+#### Fixed
+
 - Disable lazygit's own update checks and status update key for the bundled
   binary through an override config. The user's config files still load and the
   Host checksum stays strict; the `PATH` fallback is untouched.

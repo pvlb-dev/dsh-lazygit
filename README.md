@@ -29,9 +29,8 @@ The core terminal plugin owns rendering, window holds, reconnect and cleanup.
 > the terminal you already have and runs the Git TUI in it. The Agent does not
 > control that terminal; the plugin registers no agent tool.
 
-**Status:** `0.1.0` is the current release on the Forgejo and public npm
-registries. The info tab, card info button, G-plaque logo and updated lazygit
-0.69.0 bundle are on `master` for the next version.
+**Status:** `0.2.0` is the current release. It adds the info tab, the G-plaque
+card mark, lazygit 0.69.0 and the disabled bundled lazygit updater.
 
 The agent contract is [`AGENTS.md`](AGENTS.md). Private operational knowledge
 lives in the separate `agentic/dsh-lazygit` repo, cloned as `AGENTS.d/`.
