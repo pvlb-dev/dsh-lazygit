@@ -12,6 +12,8 @@ version are this file's section for that version.
 - Tighten the README lead: move the short version directly under the hero, move
   the maintainer knowledge note to Development, and replace the glyph-only
   info-icon wording with text.
+- Link the pvlb.dev home repo and the automatic GitHub mirror in the README
+  header.
 
 ## [0.2.1] - 2026-12-26
 
