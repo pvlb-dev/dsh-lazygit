@@ -16,6 +16,15 @@ test('the 0.1.0 changelog produces release notes', () => {
   assert.doesNotMatch(release.body, /Fork release/)
 })
 
+test('the 0.2.1 changelog produces release notes', () => {
+  const release = buildRelease(changelog, '0.2.1')
+  assert.equal(release.tag_name, 'v0.2.1')
+  assert.equal(release.name, 'v0.2.1 — Scaled plugin icon')
+  assert.equal(release.prerelease, false)
+  assert.match(release.body, /icon metadata error/)
+  assert.match(release.body, /dsh plugin --profile web add dsh-lazygit@0\.2\.1/)
+})
+
 test('the 0.2.0 changelog produces release notes', () => {
   const release = buildRelease(changelog, '0.2.0')
   assert.equal(release.tag_name, 'v0.2.0')
