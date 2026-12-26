@@ -1,18 +1,19 @@
 {
   "name": "dsh-lazygit",
   "version": "0.1.0",
-  "description": "Start lazygit in an existing DeepSeek Harness terminal from the right-sidebar Start guide, with bundled Linux binaries.",
+  "description": "Start lazygit in an existing DeepSeek Harness terminal from the right-sidebar Start guide, with bundled Linux binaries and an info tab.",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
     ".": "./lib/index.js",
     "./client": "./lib/client.js",
     "./locale/*.json": "./locale/*.json",
-    "./icon": "./icon.svg",
+    "./icon": "./assets/lazygit.png",
     "./cordis.patch.yml": "./cordis.patch.yml"
   },
   "files": [
     "lib/",
+    "assets/",
     "bin/",
     "locale/",
     "docs/",
@@ -34,7 +35,7 @@
   "bugs": {
     "url": "https://git.pvlb.dev/dsh-plugins/dsh-lazygit/issues"
   },
-  "icon": "./icon.svg",
+  "icon": "./assets/lazygit.png",
   "engines": {
     "node": ">=24.9.0",
     "dsh": ">=0.2.2-rc.5 <0.4.0-0"

@@ -9,6 +9,9 @@ hint; lazygit's bottom line and its own `?` keymap show the current shortcuts.
 - A **Lazygit** card on the right-sidebar Start guide. Selecting it opens a
   normal terminal tab in the current Session, runs lazygit in the Session's
   workspace and renames the tab Lazygit.
+- The standalone card's `ⓘ` opens **Lazygit info**, a right-sidebar tab with the
+  about text, project links, non-affiliation notice and licence links. It
+  carries no configuration or agent tools.
 - The real terminal plugin does the rest: xterm rendering, resize, window holds,
   reconnect, recovery and process cleanup. The Agent does not control this user
   terminal.

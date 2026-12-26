@@ -37,6 +37,8 @@ for (const required of [
   'CHANGELOG.md',
   'THIRD_PARTY_NOTICES.md',
   'cordis.patch.yml',
+  'assets/lazygit.png',
+  'assets/lazygit_hero.jpeg',
   'icon.svg',
   'locale/en.json',
   'locale/de.json',

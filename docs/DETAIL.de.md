@@ -10,6 +10,9 @@ zeigen die aktuellen Tasten.
 - Eine **Lazygit**-Karte im Start-Guide der rechten Sidebar. Die Auswahl öffnet
   einen normalen Terminal-Tab in der aktuellen Session, startet lazygit im
   Workspace der Session und benennt den Tab in Lazygit um.
+- Das `ⓘ` auf der eigenständigen Karte öffnet **Lazygit-Info**, einen Tab der
+  rechten Sidebar mit Infotext, Projektlinks, Nicht-Zugehörigkeitshinweis und
+  Lizenzlinks. Er enthält keine Einstellungen und keine Agent-Tools.
 - Das echte Terminal-Plugin übernimmt den Rest: xterm-Darstellung, Größe,
   Window-Holds, Reconnect, Wiederherstellung und Prozess-Cleanup. Der Agent
   steuert dieses Benutzerterminal nicht.

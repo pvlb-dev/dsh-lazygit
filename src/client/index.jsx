@@ -1,14 +1,13 @@
 /** Register the Lazygit guide card that opens the core terminal. */
 import { de, en } from './locales.js'
+import { LazygitGuide } from './GuideCard.jsx'
+import { LazygitInfo } from './Info.jsx'
 import { LazygitIcon } from './icons.jsx'
+import { GUIDE_CARD_PRIORITY, INFO_ID, INFO_KIND, LOCALE_NS, PLUGIN_ID, TAB_KIND } from './ids.js'
 import { LazygitStarting } from './Starting.jsx'
 import { buildLaunchCommand } from './launch.js'
 import { launchLazygit } from './launcher.js'
 import { loadStatus } from './status.js'
-
-const PLUGIN_ID = 'dsh-lazygit'
-const TAB_KIND = 'lazygit'
-const LOCALE_NS = 'lazygit'
 
 /** Services the Client half needs; the DSH client manifest also names their packages. */
 export const inject = ['slots', 'locale', 'sidebarRight', 'sidebarRightTabs', 'webTerminals']
@@ -45,6 +44,28 @@ export function apply(ctx) {
       icon: LazygitIcon,
     }],
   }), 'dsh-lazygit: tab type')
+
+  ctx.effect(() => ctx.sidebarRightTabs.register({
+    id: INFO_ID,
+    kind: INFO_KIND,
+    multiple: false,
+    title: () => t('info'),
+  }), 'dsh-lazygit: info tab type')
+
+  // Priority 1 keeps this standalone card as a fallback: a combined suite card
+  // may register the same guide key at the default priority 0 and shadow it.
+  ctx.effect(() => ctx.slots.inject('sidebar.right.tab.guide.entry', () => ctx.slots.register({
+    name: 'sidebar.right.tab.guide.entry',
+    key: PLUGIN_ID,
+    priority: GUIDE_CARD_PRIORITY,
+    locale: LOCALE_NS,
+  }, LazygitGuide)), 'dsh-lazygit: guide card')
+
+  ctx.effect(() => ctx.slots.inject('sidebar.right.pane.tab', () => ctx.slots.register({
+    name: 'sidebar.right.pane.tab',
+    key: INFO_ID,
+    locale: LOCALE_NS,
+  }, LazygitInfo)), 'dsh-lazygit: info body')
 
   ctx.effect(() => ctx.slots.inject('sidebar.right.pane.tab', () => ctx.slots.register({
     name: 'sidebar.right.pane.tab',

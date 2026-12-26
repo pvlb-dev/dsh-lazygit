@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Lazygit",
-    "description": "Lazygit im vorhandenen Terminal von DeepSeek Harness über den Start-Guide starten, mit gebündelten Linux-Binaries.",
+    "description": "Lazygit im vorhandenen Terminal von DeepSeek Harness über den Start-Guide starten, mit gebündelten Linux-Binaries und einem Info-Tab.",
     "detail": "docs/DETAIL.de.md"
   }
 }
