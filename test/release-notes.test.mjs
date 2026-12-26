@@ -16,6 +16,17 @@ test('the 0.1.0 changelog produces release notes', () => {
   assert.doesNotMatch(release.body, /Fork release/)
 })
 
+test('the 0.2.0 changelog produces release notes', () => {
+  const release = buildRelease(changelog, '0.2.0')
+  assert.equal(release.tag_name, 'v0.2.0')
+  assert.equal(release.name, 'v0.2.0 — Info tab, lazygit 0.69.0 and updater guard')
+  assert.equal(release.prerelease, false)
+  assert.match(release.body, /An \*\*info segment\*\*/)
+  assert.match(release.body, /official release checksums/)
+  assert.match(release.body, /update checks and status update key/)
+  assert.match(release.body, /dsh plugin --profile web add dsh-lazygit@0\.2\.0/)
+})
+
 test('a version without a changelog section still produces a release', () => {
   const release = buildRelease(changelog, '9.9.9')
   assert.equal(release.tag_name, 'v9.9.9')
