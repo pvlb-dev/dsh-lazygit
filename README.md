@@ -29,8 +29,9 @@ The core terminal plugin owns rendering, window holds, reconnect and cleanup.
 > the terminal you already have and runs the Git TUI in it. The Agent does not
 > control that terminal; the plugin registers no agent tool.
 
-**Status:** `0.1.0` is the current release. The info tab, card info button and
-new branding are on `master` for the next version.
+**Status:** `0.1.0` is the current release on the Forgejo and public npm
+registries. The info tab, card info button and new branding are on `master` for
+the next version.
 
 The agent contract is [`AGENTS.md`](AGENTS.md). Private operational knowledge
 lives in the separate `agentic/dsh-lazygit` repo, cloned as `AGENTS.d/`.
@@ -66,7 +67,7 @@ From the pvlb.dev Forgejo npm registry:
 dsh plugin --profile web add --registry https://git.pvlb.dev/api/packages/dsh-plugins/npm/ dsh-lazygit
 ```
 
-After the npmjs stage is approved, the public npm registry is:
+From the public npm registry:
 
 ```bash
 dsh plugin --profile web add dsh-lazygit
