@@ -42,6 +42,7 @@ for (const required of [
   'assets/lazygit-icon.png',
   'assets/lazygit-mark.png',
   'assets/lazygit_hero.jpeg',
+  'assets/lazygit-screenshot.png',
   'icon.svg',
   'locale/en.json',
   'locale/de.json',
