@@ -12,7 +12,10 @@ version are this file's section for that version.
   non-affiliation notice and licence links. The card registers at slot priority
   1 so a combined suite card can shadow it without a registration clash.
 - Branding assets: the wooden G plaque and the cabin/orca README hero, plus the
-  README restyle.
+  README restyle. The standalone card now shows the G plaque mark.
+- Update the bundled lazygit to 0.69.0 for Linux x64 and arm64, verified against
+  the official release checksums. The info tab shows the delivered plugin and
+  lazygit versions; lazygit's own in-place updater is documented as unsupported.
 
 ## [0.1.0] - 2026-12-23
 

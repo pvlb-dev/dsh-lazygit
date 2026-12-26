@@ -11,12 +11,13 @@ zeigen die aktuellen Tasten.
   einen normalen Terminal-Tab in der aktuellen Session, startet lazygit im
   Workspace der Session und benennt den Tab in Lazygit um.
 - Das `ⓘ` auf der eigenständigen Karte öffnet **Lazygit-Info**, einen Tab der
-  rechten Sidebar mit Infotext, Projektlinks, Nicht-Zugehörigkeitshinweis und
-  Lizenzlinks. Er enthält keine Einstellungen und keine Agent-Tools.
+  rechten Sidebar mit gelieferter Plugin- und lazygit-Version, Projektlinks,
+  Nicht-Zugehörigkeitshinweis und Lizenzlinks. Er enthält keine Einstellungen
+  und keine Agent-Tools.
 - Das echte Terminal-Plugin übernimmt den Rest: xterm-Darstellung, Größe,
   Window-Holds, Reconnect, Wiederherstellung und Prozess-Cleanup. Der Agent
   steuert dieses Benutzerterminal nicht.
-- Eingebettete **Lazygit-0.68.0-Binaries** für Linux x64 und arm64. Der Host
+- Eingebettete **Lazygit-0.69.0-Binaries** für Linux x64 und arm64. Der Host
   prüft SHA-256 und Ausführbarkeit; der Launcher bevorzugt dieses Binary und
   fällt auf `lazygit` aus `PATH` zurück. Zur Laufzeit wird nichts heruntergeladen.
 - Fehlt ein Binary, gibt das Terminal einen Installationshinweis für die

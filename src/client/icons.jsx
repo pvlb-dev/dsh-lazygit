@@ -1,27 +1,18 @@
-/** Original branch-in-a-terminal glyph used for the Lazygit guide card. */
-export function LazygitIcon({ size = 22, className }) {
+/** Brand mark and small controls for the Lazygit card and info page. */
+import lazygitMark from '../../assets/lazygit-mark.png'
+
+/** The carved G plaque, embedded at build time as a small data URL. */
+export function LazygitMark({ size = 24, className }) {
   return (
-    <svg
+    <img
+      src={lazygitMark}
       width={size}
       height={size}
-      viewBox="0 0 32 32"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.1"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
+      alt=""
       aria-hidden="true"
-      focusable="false"
-    >
-      <rect x="3.5" y="4.5" width="25" height="23" rx="6" opacity="0.38" />
-      <path d="M11 10v11" />
-      <path d="M11 17c0-3 2.2-4.8 5-4.8h4" />
-      <circle cx="11" cy="9" r="2.2" fill="currentColor" stroke="none" />
-      <circle cx="11" cy="23" r="2.2" fill="currentColor" stroke="none" />
-      <circle cx="22" cy="12.2" r="2.2" fill="currentColor" stroke="none" />
-      <path d="m18.5 20.5 2 2 2-2" opacity="0.9" />
-    </svg>
+      className={className}
+      draggable={false}
+    />
   )
 }
 

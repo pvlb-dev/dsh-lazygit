@@ -1,4 +1,7 @@
 /** Lazygit info tab: project links, non-affiliation notice and licenses. */
+const PLUGIN_VERSION = __DSH_LAZYGIT_VERSION__
+const BUNDLED_LAZYGIT_VERSION = __DSH_LAZYGIT_BUNDLED_VERSION__
+
 export function LazygitInfo({ t }) {
   return (
     <section className="dsh-lazygit-info">
@@ -8,6 +11,13 @@ export function LazygitInfo({ t }) {
         <p>{t('aboutWhat')}</p>
         <p>{t('aboutTerminal')}</p>
         <p>{t('aboutNotAffiliated')}</p>
+        <p className="dsh-lazygit-versions">
+          {t('versions')}{' '}
+          <span>dsh-lazygit {PLUGIN_VERSION}</span>
+          {' · '}
+          <span>lazygit {BUNDLED_LAZYGIT_VERSION}</span>
+        </p>
+        <p>{t('aboutUpdate')}</p>
         <ul>
           <li>
             <a href="https://github.com/jesseduffield/lazygit" target="_blank" rel="noreferrer">Lazygit</a>
@@ -22,7 +32,7 @@ export function LazygitInfo({ t }) {
           {t('aboutLicenses')}{' '}
           <a href="https://git.pvlb.dev/dsh-plugins/dsh-lazygit/src/branch/master/LICENSE" target="_blank" rel="noreferrer">Plugin</a>
           {' · '}
-          <a href="https://github.com/jesseduffield/lazygit/blob/v0.68.0/LICENSE" target="_blank" rel="noreferrer">Lazygit</a>
+          <a href={`https://github.com/jesseduffield/lazygit/blob/v${BUNDLED_LAZYGIT_VERSION}/LICENSE`} target="_blank" rel="noreferrer">Lazygit</a>
         </p>
       </div>
     </section>

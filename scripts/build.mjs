@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url'
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
 const packageJson = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
+const binaryManifest = JSON.parse(readFileSync(join(root, 'bin', 'lazygit', 'manifest.json'), 'utf8'))
 const css = readFileSync(join(root, 'src', 'client', 'lazygit.css'), 'utf8')
 
 const host = await build({
@@ -32,8 +33,11 @@ const client = await build({
   write: false,
   logLevel: 'warning',
   legalComments: 'none',
+  loader: { '.png': 'dataurl' },
   define: {
     __DSH_LAZYGIT_CSS__: JSON.stringify(css),
+    __DSH_LAZYGIT_VERSION__: JSON.stringify(packageJson.version),
+    __DSH_LAZYGIT_BUNDLED_VERSION__: JSON.stringify(binaryManifest.version),
     'process.env.NODE_ENV': '"production"',
   },
 })

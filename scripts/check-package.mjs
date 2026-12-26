@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url'
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
 const manifest = JSON.parse(readFileSync(join(root, 'bin', 'lazygit', 'manifest.json'), 'utf8'))
+const packageJson = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
 const cache = join(tmpdir(), 'dsh-lazygit-npm-cache')
 mkdirSync(cache, { recursive: true })
 
@@ -26,7 +27,7 @@ const raw = execFileSync(
 const parsed = JSON.parse(raw)
 const packed = Array.isArray(parsed) ? parsed[0] : Object.values(parsed)[0]
 assert.equal(packed.name, 'dsh-lazygit')
-assert.equal(packed.version, '0.1.0')
+assert.equal(packed.version, packageJson.version)
 assert.ok(packed.unpackedSize < 60 * 1024 * 1024, 'unexpected package growth')
 
 const files = new Map(packed.files.map(file => [file.path, file]))
@@ -38,6 +39,7 @@ for (const required of [
   'THIRD_PARTY_NOTICES.md',
   'cordis.patch.yml',
   'assets/lazygit.png',
+  'assets/lazygit-mark.png',
   'assets/lazygit_hero.jpeg',
   'icon.svg',
   'locale/en.json',
@@ -47,9 +49,9 @@ for (const required of [
   'lib/index.js',
   'lib/client.js',
   'bin/lazygit/manifest.json',
-  'bin/lazygit/0.68.0/LICENSE',
-  'bin/lazygit/0.68.0/linux-x64/lazygit',
-  'bin/lazygit/0.68.0/linux-arm64/lazygit',
+  `bin/lazygit/${manifest.version}/LICENSE`,
+  `bin/lazygit/${manifest.version}/linux-x64/lazygit`,
+  `bin/lazygit/${manifest.version}/linux-arm64/lazygit`,
   'LICENSES/lazygit-MIT.txt',
 ]) {
   assert.ok(files.has(required), `missing from package: ${required}`)
@@ -77,6 +79,9 @@ assert.match(client, /window\.__ModuleLoader__\.load\(\{/u)
 assert.match(client, /id: "dsh-lazygit"/u)
 assert.match(client, /factory: \(require\) => \{/u)
 assert.doesNotMatch(client, /require\("@deepseek-ai\//u, 'the Client must not require a DSH package')
+assert.ok(client.includes(packageJson.version), 'the Client must carry the delivered plugin version')
+assert.ok(client.includes(manifest.version), 'the Client must carry the delivered lazygit version')
+assert.doesNotMatch(client, /__DSH_LAZYGIT_(?:BUNDLED_)?VERSION__/u, 'version defines must be substituted')
 
 const host = readFileSync(join(root, 'lib', 'index.js'), 'utf8')
 assert.match(host, /export \{[\s\S]*\bapply\b/u)
