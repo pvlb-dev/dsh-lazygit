@@ -5,14 +5,14 @@ import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, w
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { apply, INFO_PATH, createStatusResolver } from '../src/host/index.js'
-import { resolveBundledBinary } from '../src/host/bundle.js'
+import { PINNED_VERSION, resolveBundledBinary } from '../src/host/bundle.js'
 import { getRequestRejection } from '../src/host/fence.js'
 import { installHint } from '../src/host/install-hint.js'
 
 /** Create a tiny valid package layout and return its pieces. */
 function packageFixture() {
   const root = mkdtempSync(join(tmpdir(), 'dsh-lazygit-host-'))
-  const binary = join(root, 'bin', 'lazygit', '0.68.0', 'linux-x64', 'lazygit')
+  const binary = join(root, 'bin', 'lazygit', PINNED_VERSION, 'linux-x64', 'lazygit')
   mkdirSync(dirname(binary), { recursive: true })
   writeFileSync(binary, '#!/bin/sh\necho fake\n')
   chmodSync(binary, 0o755)
@@ -20,7 +20,7 @@ function packageFixture() {
   writeFileSync(join(root, 'bin', 'lazygit', 'manifest.json'), JSON.stringify({
     schemaVersion: 1,
     name: 'lazygit',
-    version: '0.68.0',
+    version: PINNED_VERSION,
     assets: { 'linux-x64': { sha256 } },
   }))
   return { root, binary }
@@ -32,7 +32,7 @@ test('a verified bundled binary is resolved without running it', (t) => {
   const result = resolveBundledBinary({ packageRoot: fixture.root, platform: 'linux', arch: 'x64' })
   assert.equal(result.available, true)
   assert.equal(result.path, fixture.binary)
-  assert.equal(result.version, '0.68.0')
+  assert.equal(result.version, PINNED_VERSION)
 })
 
 test('unsupported platforms fall back without inventing a bundle', (t) => {
@@ -41,7 +41,7 @@ test('unsupported platforms fall back without inventing a bundle', (t) => {
   const result = resolveBundledBinary({ packageRoot: fixture.root, platform: 'darwin', arch: 'arm64' })
   assert.equal(result.available, false)
   assert.equal(result.reason, 'unsupported-platform')
-  assert.equal(result.version, '0.68.0')
+  assert.equal(result.version, PINNED_VERSION)
 })
 
 test('a missing executable, a changed file and a symlink are refused', (t) => {
@@ -148,7 +148,7 @@ test('the status resolver hashes once and carries the install hint', () => {
     hint: 'sudo pacman -S lazygit',
     resolve: () => {
       calls += 1
-      return { available: false, platform: 'linux', arch: 'x64', version: '0.68.0', reason: 'checksum-mismatch' }
+      return { available: false, platform: 'linux', arch: 'x64', version: PINNED_VERSION, reason: 'checksum-mismatch' }
     },
   })
   const first = status()

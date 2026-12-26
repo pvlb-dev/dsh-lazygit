@@ -3,7 +3,7 @@ import { accessSync, constants, lstatSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 /** Lazygit version pinned by this package. */
-export const PINNED_VERSION = '0.68.0'
+export const PINNED_VERSION = '0.69.0'
 
 /**
  * Translate Node's platform/arch pair into the shipped directory name.

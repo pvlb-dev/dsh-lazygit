@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
   "name": "lazygit",
-  "version": "0.68.0",
+  "version": "0.69.0",
   "license": "MIT",
-  "source": "https://github.com/jesseduffield/lazygit/releases/tag/v0.68.0",
+  "source": "https://github.com/jesseduffield/lazygit/releases/tag/v0.69.0",
   "assets": {
     "linux-x64": {
-      "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.68.0/lazygit_0.68.0_Linux_x86_64.tar.gz",
-      "archiveSha256": "a6d8b2b1e193f5a51cd69d7f33009d38842e57740a38099deb0a2865cd7c58a4",
-      "sha256": "f4d7d5dd74d9f9cd5e054b3ba5dc8eb960df62be98d457465e50643696e1eccc",
-      "size": 21880992
+      "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.69.0/lazygit_0.69.0_linux_x86_64.tar.gz",
+      "archiveSha256": "d4455e225c3bf0647175fec5469ba0bd0e356f165d6606c0ea7691d7d1f08108",
+      "sha256": "35348a00bc531511fcdb90648547abb1c71973f0ebdd7521e1e1e9bd53be7790",
+      "size": 22954144
     },
     "linux-arm64": {
-      "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.68.0/lazygit_0.68.0_Linux_arm64.tar.gz",
-      "archiveSha256": "13b33efd07da18bb72728c794aafbcd5a5f6dd21ad427a235e4edf161660ccce",
-      "sha256": "72cf7d676219dd3bff9b1f1e368d2b22eb091b99f34f6de19e9a215d3ae37b56",
-      "size": 20447392
+      "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.69.0/lazygit_0.69.0_linux_arm64.tar.gz",
+      "archiveSha256": "ab0770a6fc15f30642f0840b7fa36c50f718b153c4c1d5f81516249b8b3f6f93",
+      "sha256": "afce101b47f3811bd921d3e2a8f820d2ab4777b9533573e343ae6856add3d4e1",
+      "size": 21430432
     }
   }
 }

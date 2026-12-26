@@ -13,7 +13,7 @@
 [![license](https://img.shields.io/badge/license-Apache--2.0-8b5cf6?style=flat-square)](LICENSE)
 [![package](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fgit.pvlb.dev%2Fdsh-plugins%2Fdsh-lazygit%2Fraw%2Fbranch%2Fmaster%2Fpackage.json&query=%24.version&label=package&color=f04e6e&style=flat-square)](https://git.pvlb.dev/dsh-plugins/dsh-lazygit/releases)
 ![DSH](https://img.shields.io/badge/DSH-0.2.2%20line%20%7C%200.3.x-22d3ee?style=flat-square)
-![Lazygit](https://img.shields.io/badge/Lazygit-0.68.0-57d6a0?style=flat-square)
+![Lazygit](https://img.shields.io/badge/Lazygit-0.69.0-57d6a0?style=flat-square)
 ![platform](https://img.shields.io/badge/platform-linux%20x64%20%7C%20arm64-f97316?style=flat-square)
 
 </div>
@@ -30,8 +30,8 @@ The core terminal plugin owns rendering, window holds, reconnect and cleanup.
 > control that terminal; the plugin registers no agent tool.
 
 **Status:** `0.1.0` is the current release on the Forgejo and public npm
-registries. The info tab, card info button and new branding are on `master` for
-the next version.
+registries. The info tab, card info button, G-plaque logo and updated lazygit
+0.69.0 bundle are on `master` for the next version.
 
 The agent contract is [`AGENTS.md`](AGENTS.md). Private operational knowledge
 lives in the separate `agentic/dsh-lazygit` repo, cloned as `AGENTS.d/`.
@@ -45,9 +45,9 @@ dsh-lazygit for the Git half; this bundle still owns its pinned lazygit binary.
 | piece | what it is |
 |---|---|
 | **Card** | A **Lazygit** card in the right-sidebar Start guide; selecting it opens a core terminal tab named Lazygit. |
-| **Info** | The `ⓘ` at the end of the standalone card opens **Lazygit info** with project links, non-affiliation and license links. |
+| **Info** | The `ⓘ` at the end of the standalone card opens **Lazygit info** with delivered versions, project links, non-affiliation and license links. |
 | **Terminal** | The core terminal owns xterm rendering, resize, holds, reconnect, recovery and cleanup. |
-| **Binary** | Pinned **lazygit 0.68.0** for Linux x64 and arm64, checked by SHA-256 and executable mode at runtime; a `PATH` fallback and a distro install hint when no binary is found. |
+| **Binary** | Pinned **lazygit 0.69.0** for Linux x64 and arm64, checked by SHA-256 and executable mode at runtime; a `PATH` fallback and a distro install hint when no binary is found. |
 
 ## Requirements
 
@@ -101,6 +101,11 @@ Closing the terminal tab ends the process; hiding the sidebar, switching tabs or
 Sessions and reloading the page keep it, and DSH reconnects the screen. Quitting
 lazygit leaves the normal terminal tab visible with its exit state.
 
+The bundled binary is checksum-pinned. Do not accept lazygit's own in-TUI
+update on it: it replaces the bundled file and the Host rejects the changed
+checksum on its next start. Update the plugin to move to a newer bundled
+lazygit, or use a separate lazygit on `PATH`.
+
 The Host picks the verified bundled binary and the launcher falls back to
 `lazygit` on `PATH`. If neither exists, the terminal prints a distro install
 hint when the Host recognizes one (or a generic not-found line) and exits. The
@@ -117,8 +122,10 @@ the right sidebar. The page contains only the **About dsh-lazygit** card:
 
 - what the bundle does and which terminal owns the process;
 - that it registers no agent tool;
+- the delivered plugin and bundled lazygit versions;
 - links to **Lazygit** and **dsh-lazygit**;
-- a notice that this is not the lazygit project;
+- a notice that this is not the lazygit project, plus a note that the bundled
+  binary is checksum-pinned and should be updated through the plugin;
 - license links for the plugin (Apache-2.0) and lazygit (MIT).
 
 The bundled executable's licence is also available in
@@ -148,7 +155,7 @@ npm run check
 The Host and Client are built from `src/` with esbuild. The generated
 `lib/index.js` is small and the generated `lib/client.js` is a compact launcher
 module; both are committed, so rebuild after changing source.
-`bin/lazygit/0.68.0/` contains the pinned upstream binaries, with their licence
+`bin/lazygit/0.69.0/` contains the pinned upstream binaries, with their licence
 and SHA-256 manifest. `npm run check` builds, tests, checks syntax, verifies the
 package contents and runs the public-tree leak scan.
 

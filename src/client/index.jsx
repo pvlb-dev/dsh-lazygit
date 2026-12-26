@@ -2,7 +2,7 @@
 import { de, en } from './locales.js'
 import { LazygitGuide } from './GuideCard.jsx'
 import { LazygitInfo } from './Info.jsx'
-import { LazygitIcon } from './icons.jsx'
+import { LazygitMark } from './icons.jsx'
 import { GUIDE_CARD_PRIORITY, INFO_ID, INFO_KIND, LOCALE_NS, PLUGIN_ID, TAB_KIND } from './ids.js'
 import { LazygitStarting } from './Starting.jsx'
 import { buildLaunchCommand } from './launch.js'
@@ -41,7 +41,7 @@ export function apply(ctx) {
       order: 70,
       title: () => t('title'),
       description: () => t('description'),
-      icon: LazygitIcon,
+      icon: LazygitMark,
     }],
   }), 'dsh-lazygit: tab type')
 

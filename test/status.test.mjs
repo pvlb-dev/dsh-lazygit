@@ -20,13 +20,13 @@ test('untrusted Host JSON is reduced to the fields the panel uses', () => {
   assert.deepEqual(sanitizeStatus({
     platform: 'linux',
     path: '/opt/lazygit',
-    version: '0.68.0',
+    version: '0.69.0',
     installHint: 'sudo pacman -S lazygit',
     extra: 'ignored',
   }), {
     platform: 'linux',
     path: '/opt/lazygit',
-    version: '0.68.0',
+    version: '0.69.0',
     installHint: 'sudo pacman -S lazygit',
   })
 })
@@ -41,13 +41,13 @@ test('a successful status request is cached and uses a same-origin GET', async (
     assert.equal(init.credentials, 'same-origin')
     return {
       ok: true,
-      json: async () => ({ platform: 'linux', path: '/opt/lazygit', version: '0.68.0', installHint: null }),
+      json: async () => ({ platform: 'linux', path: '/opt/lazygit', version: '0.69.0', installHint: null }),
     }
   }
   const first = await loadStatus({ fetchImpl, timeoutMs: 100 })
   const second = await loadStatus({ fetchImpl, timeoutMs: 100 })
   assert.equal(calls, 1)
-  assert.deepEqual(first, { platform: 'linux', path: '/opt/lazygit', version: '0.68.0', installHint: null })
+  assert.deepEqual(first, { platform: 'linux', path: '/opt/lazygit', version: '0.69.0', installHint: null })
   assert.equal(second, first)
   assert.equal(peekStatus(), first)
   resetStatusCache()

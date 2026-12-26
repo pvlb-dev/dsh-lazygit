@@ -9,6 +9,7 @@
     "./client": "./lib/client.js",
     "./locale/*.json": "./locale/*.json",
     "./icon": "./assets/lazygit.png",
+    "./assets/*": "./assets/*",
     "./cordis.patch.yml": "./cordis.patch.yml"
   },
   "files": [
