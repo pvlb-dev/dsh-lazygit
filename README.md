@@ -97,6 +97,10 @@ terminal tab opens in the Session's workspace, named Lazygit, with the TUI
 running. Press `?` inside lazygit for its complete, context-sensitive keymap;
 its own bottom line also carries the current context hints.
 
+<img src="assets/lazygit-screenshot.png" alt="DSH Web screenshot: the Lazygit terminal tab with status, files, local branches, commits and log panels, beside the Agent conversation." width="100%" loading="lazy">
+
+<sub>Lazygit in a core terminal tab beside the Agent conversation. The terminal tab is the normal DSH terminal, not a plugin-owned view.</sub>
+
 Closing the terminal tab ends the process; hiding the sidebar, switching tabs or
 Sessions and reloading the page keep it, and DSH reconnects the screen. Quitting
 lazygit leaves the normal terminal tab visible with its exit state.

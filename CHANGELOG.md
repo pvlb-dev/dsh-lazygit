@@ -3,6 +3,13 @@
 All notable changes to this project are documented here. Release notes for a
 version are this file's section for that version.
 
+## Unreleased
+
+### Documentation
+
+- Add a real DSH Web screenshot to the README showing the Lazygit terminal
+  beside the Agent conversation.
+
 ## [0.2.1] - 2026-12-26
 
 ### Scaled plugin icon
