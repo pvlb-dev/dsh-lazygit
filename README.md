@@ -1,12 +1,52 @@
+<div align="center">
+
+<img src="assets/lazygit.png" alt="dsh-lazygit icon: a carved G on a wooden plaque with an orca and Git branch marks" width="96" height="96">
+
 # dsh-lazygit
 
-Start **lazygit** in DeepSeek Harness from a **Lazygit** card in the right
-sidebar's Start guide. The card opens the existing terminal tab in the current
-Session, runs lazygit there and names the tab Lazygit. The installed terminal
-plugin owns the renderer, window holds, reconnect and process cleanup.
+<sup><i>or: the Git TUI in the terminal you already have</i></sup>
+
+**Lazygit in the DSH core terminal. One card opens a normal terminal tab in the Session workspace.**
+
+[Forgejo](https://git.pvlb.dev/dsh-plugins/dsh-lazygit) · [Issues](https://git.pvlb.dev/dsh-plugins/dsh-lazygit/issues) · [Releases](https://git.pvlb.dev/dsh-plugins/dsh-lazygit/releases) · [Install](#install) · [Use](#use) · [Info and licenses](#info-and-licenses) · [Development](#development)
+
+[![license](https://img.shields.io/badge/license-Apache--2.0-8b5cf6?style=flat-square)](LICENSE)
+[![package](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fgit.pvlb.dev%2Fdsh-plugins%2Fdsh-lazygit%2Fraw%2Fbranch%2Fmaster%2Fpackage.json&query=%24.version&label=package&color=f04e6e&style=flat-square)](https://git.pvlb.dev/dsh-plugins/dsh-lazygit/releases)
+![DSH](https://img.shields.io/badge/DSH-0.2.2%20line%20%7C%200.3.x-22d3ee?style=flat-square)
+![Lazygit](https://img.shields.io/badge/Lazygit-0.68.0-57d6a0?style=flat-square)
+![platform](https://img.shields.io/badge/platform-linux%20x64%20%7C%20arm64-f97316?style=flat-square)
+
+</div>
+
+<img src="assets/lazygit_hero.jpeg" alt="A cozy wooden cabin: a sleepy orca in a rocking chair knitting a colourful graph, a CRT showing lazygit, and a DSH-LAZYGIT sign." width="100%">
+
+**dsh-lazygit** opens **lazygit** in DeepSeek Harness's existing core terminal
+from the right sidebar's Start guide. The card opens a normal terminal tab in
+the current Session's workspace, runs lazygit there and names the tab Lazygit.
+The core terminal plugin owns rendering, window holds, reconnect and cleanup.
+
+> **The short version:** the plugin does not build a second terminal. It opens
+> the terminal you already have and runs the Git TUI in it. The Agent does not
+> control that terminal; the plugin registers no agent tool.
+
+**Status:** `0.1.0` is the current release. The info tab, card info button and
+new branding are on `master` for the next version.
 
 The agent contract is [`AGENTS.md`](AGENTS.md). Private operational knowledge
 lives in the separate `agentic/dsh-lazygit` repo, cloned as `AGENTS.d/`.
+
+When [dsh-lazyvim](https://git.pvlb.dev/dsh-plugins/dsh-lazyvim) is installed it
+shadows this standalone card with one **LazyVim | Lazygit** capsule and uses
+dsh-lazygit for the Git half; this bundle still owns its pinned lazygit binary.
+
+## What you get
+
+| piece | what it is |
+|---|---|
+| **Card** | A **Lazygit** card in the right-sidebar Start guide; selecting it opens a core terminal tab named Lazygit. |
+| **Info** | The `ⓘ` at the end of the standalone card opens **Lazygit info** with project links, non-affiliation and license links. |
+| **Terminal** | The core terminal owns xterm rendering, resize, holds, reconnect, recovery and cleanup. |
+| **Binary** | Pinned **lazygit 0.68.0** for Linux x64 and arm64, checked by SHA-256 and executable mode at runtime; a `PATH` fallback and a distro install hint when no binary is found. |
 
 ## Requirements
 
@@ -20,7 +60,13 @@ lives in the separate `agentic/dsh-lazygit` repo, cloned as `AGENTS.d/`.
 
 ## Install
 
-From the public npm registry:
+From the pvlb.dev Forgejo npm registry:
+
+```bash
+dsh plugin --profile web add --registry https://git.pvlb.dev/api/packages/dsh-plugins/npm/ dsh-lazygit
+```
+
+After the npmjs stage is approved, the public npm registry is:
 
 ```bash
 dsh plugin --profile web add dsh-lazygit
@@ -41,17 +87,6 @@ Then use **Plugins → Add plugin** with the absolute path, or call
 is committed, so a published package does not need a build at install time.
 The plugin has no install scripts and downloads nothing at runtime.
 
-## Windows
-
-Windows is not supported in this release. The bundled binaries are Linux only
-and the launcher uses a POSIX shell; there is no Windows hardware or CI here to
-verify a port.
-
-If you need Windows, fork the repository and own that port. Use a distinct
-package name such as `dsh-lazygit-win`, add Windows CI and tests, and keep the
-Apache-2.0 licence and third-party notices. OS-independent improvements are
-welcome back upstream; unverified Windows code is not merged into this package.
-
 ## Use
 
 Open a Session, open the right sidebar's Start guide, and choose **Lazygit**.
@@ -71,7 +106,34 @@ hint when the Host recognizes one (or a generic not-found line) and exits. The
 Host reports the live binary status on one authenticated read-only route.
 
 Lazygit runs with your normal user permissions in a user terminal the Agent does
-not control. The plugin does not wrap git commands and adds no action buttons.
+not control. The plugin does not wrap git commands and adds no action buttons to
+the TUI.
+
+### Info and licenses
+
+The **ⓘ** at the end of the standalone Lazygit card opens **Lazygit info** in
+the right sidebar. The page contains only the **About dsh-lazygit** card:
+
+- what the bundle does and which terminal owns the process;
+- that it registers no agent tool;
+- links to **Lazygit** and **dsh-lazygit**;
+- a notice that this is not the lazygit project;
+- license links for the plugin (Apache-2.0) and lazygit (MIT).
+
+The bundled executable's licence is also available in
+[`LICENSES/lazygit-MIT.txt`](LICENSES/lazygit-MIT.txt) and
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
+### Windows
+
+Windows is not supported in this release. The bundled binaries are Linux only
+and the launcher uses a POSIX shell; there is no Windows hardware or CI here to
+verify a port.
+
+If you need Windows, fork the repository and own that port. Use a distinct
+package name such as `dsh-lazygit-win`, add Windows CI and tests, and keep the
+Apache-2.0 licence and third-party notices. OS-independent improvements are
+welcome back upstream; unverified Windows code is not merged into this package.
 
 ## Development
 
@@ -86,13 +148,24 @@ The Host and Client are built from `src/` with esbuild. The generated
 `lib/index.js` is small and the generated `lib/client.js` is a compact launcher
 module; both are committed, so rebuild after changing source.
 `bin/lazygit/0.68.0/` contains the pinned upstream binaries, with their licence
-and SHA-256 manifest. `npm run check` builds, tests, checks syntax and verifies
-the package contents.
+and SHA-256 manifest. `npm run check` builds, tests, checks syntax, verifies the
+package contents and runs the public-tree leak scan.
 
-CI runs on Forgejo Actions on `master` and through manual dispatch; there is no
-`pull_request` trigger. Signed `v*` tags run the publish workflows: the package
-is staged on npmjs for maintainer approval, published to the Forgejo registry,
-and attached to a Forgejo release. See `.forgejo/workflows/`.
+## Releases
+
+The repository ships the four-workflow release layout in
+[`.forgejo/workflows/`](.forgejo/workflows):
+
+| workflow | trigger | what it does |
+|---|---|---|
+| [`ci.yml`](.forgejo/workflows/ci.yml) | push to `master`, manual | build, tests, committed-build check and `npm pack --dry-run` |
+| [`publish.yml`](.forgejo/workflows/publish.yml) | tag `v*`, manual = auth check + dry run | publishes to the pvlb.dev Forgejo registry with the authorized-integration OIDC token (`AUDIENCE` variable) |
+| [`publish-npmjs.yml`](.forgejo/workflows/publish-npmjs.yml) | tag `v*`, manual = checks only | stages the version on npmjs (`NPMJS_TOKEN`, stage-only); a maintainer approves with 2FA |
+| [`release.yml`](.forgejo/workflows/release.yml) | tag `v*`, manual = notes preview | creates the Forgejo release from `CHANGELOG.md` and attaches the tarball |
+
+The tag must equal `v<package.json version>`. Release notes come from
+`CHANGELOG.md`; the `release.yml` job is idempotent. No workflow uses a
+`pull_request` trigger.
 
 ## License
 

@@ -3,7 +3,7 @@
 | field | value |
 |---|---|
 | project | dsh-lazygit |
-| purpose | a Lazygit card in the DSH Web Start guide that opens the existing terminal tab in the Session workspace; the core terminal owns holds, reconnect and cleanup |
+| purpose | a Lazygit card and info tab in the DSH Web Start guide that open the existing terminal tab in the Session workspace; the core terminal owns holds, reconnect and cleanup |
 | org / repo | `dsh-plugins/dsh-lazygit` |
 | origin | `git@git.pvlb.dev:dsh-plugins/dsh-lazygit.git` |
 | knowledge repo | `git@git.pvlb.dev:agentic/dsh-lazygit.git` |
@@ -20,10 +20,12 @@ rules, the trigger table and the traps that bite first.
 
 `dsh-lazygit` is a DSH profile bundle that adds a **Lazygit** card to the Web
 right sidebar's Start guide. Selecting it opens the existing **terminal** tab in
-the current Session, runs lazygit there and renames the tab. The core terminal
-plugin owns the renderer, window holds, reconnect and cleanup. The bundle ships
-pinned Lazygit binaries for Linux x64/arm64. It registers no agent tool, prompt
-section or settings page.
+the current Session, runs lazygit there and renames the tab. The standalone
+card's `ⓘ` opens a **Lazygit info** tab with the about text, project links,
+non-affiliation notice and licence links. The core terminal plugin owns the
+renderer, window holds, reconnect and cleanup. The bundle ships pinned Lazygit
+binaries for Linux x64/arm64. It registers no agent tool, prompt section or
+configuration page.
 
 DSH 0.2.2 is the development target on this box. The plugin must remain
 compatible with 0.3.0; 0.3.0-rc.4 is available in `mirrors/deepseek-harness`
@@ -117,7 +119,7 @@ package in the wrong namespace cannot be retracted.
 
 | if the task touches… | read first |
 |---|---|
-| the Lazygit card, launcher tab, terminal handoff | `architecture.md` |
+| the Lazygit card, guide-card priority, info tab, launcher tab, terminal handoff | `architecture.md`, `gotchas.md` |
 | the lazygit binary, checksum, platform or launch command | `architecture.md`, `gotchas.md` |
 | CI, secrets, package identity, release | `forge.md` |
 | installing, refreshing or verifying in the DSH profile | `deployment.md` |
@@ -143,6 +145,10 @@ package in the wrong namespace cannot be retracted.
   override in `AGENTS.d/GIT.md` for one git command; the key is fine.
 - **The package carries two ~20 MB binaries.** Verify they survive packing and
   keep the executable bit. No runtime download as a silent fallback.
+- **The standalone guide card registers at slot priority 1.** A combined suite
+  card (dsh-lazyvim) uses the default priority 0 for the same `dsh-lazygit`
+  guide key and must shadow it. Do not register at 0; the two registrations
+  would collide. The info tab has no guide entry, so the guide count stays four.
 
 ## Repo layout
 
@@ -152,7 +158,7 @@ README.md               install, use, limitations
 LICENSE                 Apache-2.0 (plugin); third-party notices are separate
 CHANGELOG.md            release notes source
 src/host/               binary resolution, status route, cross-version auth fence
-src/client/             guide card, transient launcher, command, status, locales
+src/client/             guide card, info tab, transient launcher, command, status, locales
 scripts/build.mjs       esbuild host/client build
 scripts/leak-scan.mjs   public-tree path/secret scan
 scripts/release-notes.mjs  release payload from CHANGELOG.md
@@ -161,7 +167,8 @@ bin/lazygit/...         pinned lazygit binaries and manifest
 lib/                    generated Host/Client bundles (committed)
 locale/                 plugin-manager metadata (en/de)
 docs/DETAIL.md          plugin detail page
-icon.svg                original icon
+assets/                 README plaque logo and hero banner (packaged)
+icon.svg                original glyph fallback
 .forgejo/workflows/     ci, Forgejo publish, staged npmjs publish, release notes
 AGENTS.d/               private knowledge clone (gitignored)
 ```

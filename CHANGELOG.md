@@ -3,6 +3,17 @@
 All notable changes to this project are documented here. Release notes for a
 version are this file's section for that version.
 
+## Unreleased
+
+### Added
+
+- An **info segment** on the standalone Lazygit guide card. Its `ⓘ` opens a
+  right-sidebar **Lazygit info** tab with the About text, project links,
+  non-affiliation notice and licence links. The card registers at slot priority
+  1 so a combined suite card can shadow it without a registration clash.
+- Branding assets: the wooden G plaque and the cabin/orca README hero, plus the
+  README restyle.
+
 ## [0.1.0] - 2026-12-23
 
 ### Initial release
