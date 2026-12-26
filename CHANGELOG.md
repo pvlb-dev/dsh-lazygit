@@ -9,6 +9,9 @@ version are this file's section for that version.
 
 - Add a real DSH Web screenshot to the README showing the Lazygit terminal
   beside the Agent conversation.
+- Tighten the README lead: move the short version directly under the hero, move
+  the maintainer knowledge note to Development, and replace the glyph-only
+  info-icon wording with text.
 
 ## [0.2.1] - 2026-12-26
 

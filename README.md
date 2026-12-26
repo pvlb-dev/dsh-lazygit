@@ -20,21 +20,18 @@
 
 <img src="assets/lazygit_hero.jpeg" alt="A cozy wooden cabin: a sleepy orca in a rocking chair knitting a colourful graph, a CRT showing lazygit, and a DSH-LAZYGIT sign." width="100%">
 
+> **The short version:** the plugin does not build a second terminal. It opens
+> the terminal you already have and runs the Git TUI in it. The Agent does not
+> control that terminal; the plugin registers no agent tool.
+
 **dsh-lazygit** opens **lazygit** in DeepSeek Harness's existing core terminal
 from the right sidebar's Start guide. The card opens a normal terminal tab in
 the current Session's workspace, runs lazygit there and names the tab Lazygit.
 The core terminal plugin owns rendering, window holds, reconnect and cleanup.
 
-> **The short version:** the plugin does not build a second terminal. It opens
-> the terminal you already have and runs the Git TUI in it. The Agent does not
-> control that terminal; the plugin registers no agent tool.
-
 **Status:** `0.2.1` is the current release. It fixes the oversized plugin icon
 from 0.2.0; the info tab, G-plaque card mark, lazygit 0.69.0 and disabled
 bundled lazygit updater are included.
-
-The agent contract is [`AGENTS.md`](AGENTS.md). Private operational knowledge
-lives in the separate `agentic/dsh-lazygit` repo, cloned as `AGENTS.d/`.
 
 When [dsh-lazyvim](https://git.pvlb.dev/dsh-plugins/dsh-lazyvim) is installed it
 shadows this standalone card with one **LazyVim | Lazygit** capsule and uses
@@ -45,7 +42,7 @@ dsh-lazygit for the Git half; this bundle still owns its pinned lazygit binary.
 | piece | what it is |
 |---|---|
 | **Card** | A **Lazygit** card in the right-sidebar Start guide; selecting it opens a core terminal tab named Lazygit. |
-| **Info** | The `ⓘ` at the end of the standalone card opens **Lazygit info** with delivered versions, project links, non-affiliation and license links. |
+| **Info** | The **info icon** at the end of the standalone card opens **Lazygit info** with delivered versions, project links, non-affiliation and license links. |
 | **Terminal** | The core terminal owns xterm rendering, resize, holds, reconnect, recovery and cleanup. |
 | **Binary** | Pinned **lazygit 0.69.0** for Linux x64 and arm64, checked by SHA-256 and executable mode at runtime; a `PATH` fallback and a distro install hint when no binary is found. |
 
@@ -124,7 +121,7 @@ the TUI.
 
 ### Info and licenses
 
-The **ⓘ** at the end of the standalone Lazygit card opens **Lazygit info** in
+The **info icon** at the end of the standalone Lazygit card opens **Lazygit info** in
 the right sidebar. The page contains only the **About dsh-lazygit** card:
 
 - what the bundle does and which terminal owns the process;
@@ -165,6 +162,10 @@ module; both are committed, so rebuild after changing source.
 `bin/lazygit/0.69.0/` contains the pinned upstream binaries, with their licence
 and SHA-256 manifest. `npm run check` builds, tests, checks syntax, verifies the
 package contents and runs the public-tree leak scan.
+
+The agent contract is [`AGENTS.md`](AGENTS.md). Private operational knowledge
+lives in the separate `agentic/dsh-lazygit` repo, cloned as `AGENTS.d/`; it is
+maintainer-only and not part of the package.
 
 ## Releases
 
