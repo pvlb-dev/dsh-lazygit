@@ -11,6 +11,8 @@ version are this file's section for that version.
   binaries; this standalone bundle is for Git-only profiles.
 - Point the README issue link and npm `bugs` URL at GitHub, and remove the
   incorrect home-repo issue-routing statement. Forgejo registration is closed.
+- Lead with what lazygit is and what the card gives the user, instead of the
+  terminal/agent exclusions that belong in the technical info.
 
 ## [0.2.2] - 2026-12-26
 

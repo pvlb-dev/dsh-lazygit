@@ -12,9 +12,8 @@ hint; lazygit's bottom line and its own `?` keymap show the current shortcuts.
 - The standalone card's `ⓘ` opens **Lazygit info**, a right-sidebar tab with the
   delivered plugin and bundled lazygit versions, project links, non-affiliation
   notice and licence links. It carries no configuration or agent tools.
-- The real terminal plugin does the rest: xterm rendering, resize, window holds,
-  reconnect, recovery and process cleanup. The Agent does not control this user
-  terminal.
+- The core terminal plugin does the rest: xterm rendering, resize, window holds,
+  reconnect, recovery and process cleanup.
 - Pinned **lazygit 0.69.0** binaries for Linux x64 and arm64. The Host verifies
   each binary's SHA-256 and executable mode; the launcher prefers it and falls
   back to `lazygit` on `PATH`. Nothing is downloaded at runtime.
