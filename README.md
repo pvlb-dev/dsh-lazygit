@@ -23,9 +23,12 @@
 
 <img src="assets/lazygit_hero.jpeg" alt="A cozy wooden cabin: a sleepy orca in a rocking chair knitting a colourful graph, a CRT showing lazygit, and a DSH-LAZYGIT sign." width="100%">
 
-> **The short version:** the plugin does not build a second terminal. It opens
-> the terminal you already have and runs the Git TUI in it. The Agent does not
-> control that terminal; the plugin registers no agent tool.
+> **The short version:** [lazygit](https://github.com/jesseduffield/lazygit) is a
+> keyboard-driven terminal UI for Git: review diffs, stage files, commit, branch
+> and browse history without typing Git commands. This plugin adds a **Lazygit**
+> card to DSH's Start guide; one click opens it in the terminal tab you already
+> use, in the current Session's workspace, beside the Agent conversation, so you
+> can review and commit the Agent's changes without leaving DSH.
 
 **dsh-lazygit** opens **lazygit** in DeepSeek Harness's existing core terminal
 from the right sidebar's Start guide. The card opens a normal terminal tab in
@@ -101,7 +104,7 @@ its own bottom line also carries the current context hints.
 
 <img src="assets/lazygit-screenshot.png" alt="DSH Web screenshot: the Lazygit terminal tab with status, files, local branches, commits and log panels, beside the Agent conversation." width="100%" loading="lazy">
 
-<sub>Lazygit in a core terminal tab beside the Agent conversation. The terminal tab is the normal DSH terminal, not a plugin-owned view.</sub>
+<sub>Lazygit in a normal DSH terminal tab beside the Agent conversation.</sub>
 
 Closing the terminal tab ends the process; hiding the sidebar, switching tabs or
 Sessions and reloading the page keep it, and DSH reconnects the screen. Quitting
@@ -120,9 +123,9 @@ The Host picks the verified bundled binary and the launcher falls back to
 hint when the Host recognizes one (or a generic not-found line) and exits. The
 Host reports the live binary status on one authenticated read-only route.
 
-Lazygit runs with your normal user permissions in a user terminal the Agent does
-not control. The plugin does not wrap git commands and adds no action buttons to
-the TUI.
+Lazygit runs with your normal user permissions in the core terminal, directly in
+the real lazygit TUI. The plugin does not wrap Git commands or add its own action
+buttons.
 
 ### Info and licenses
 
