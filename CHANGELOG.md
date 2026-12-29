@@ -7,7 +7,7 @@ version are this file's section for that version.
 
 ### Documentation
 
-- Add the live dsh-plugin.org listing badge, listing link and status note.
+- Add the live dsh-plugin.org listing badge in the main badge row, with listing link and status note.
 - Clarify that dsh-lazyvim 0.3.0+ embeds its own Lazygit half and lazygit
   binaries; this standalone bundle is for Git-only profiles.
 - Point the README issue link and npm `bugs` URL at GitHub, and remove the
