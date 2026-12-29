@@ -6,8 +6,6 @@
 
 <sup><i>or: the Git TUI in the terminal you already have</i></sup>
 
-[![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/pvlb-dev/dsh-lazygit)
-
 <a href="https://git.pvlb.dev/dsh-plugins/dsh-lazygit"><img src="https://pvlb.dev/static/img/favicon.svg" width="16" height="16" alt="" /> Home repo - https://git.pvlb.dev/dsh-plugins/dsh-lazygit</a><br>
 <small>GitHub mirror (automatic): <a href="https://github.com/pvlb-dev/dsh-lazygit" target="_blank" rel="noreferrer">https://github.com/pvlb-dev/dsh-lazygit</a>.</small><br>
 <small>Listing: <a href="https://dsh-plugin.org/plugins/pvlb-dev/dsh-lazygit">https://dsh-plugin.org/plugins/pvlb-dev/dsh-lazygit</a></small>
@@ -21,6 +19,7 @@
 ![DSH](https://img.shields.io/badge/DSH-0.2.2%20line%20%7C%200.3.x-22d3ee?style=flat-square)
 ![Lazygit](https://img.shields.io/badge/Lazygit-0.69.0-57d6a0?style=flat-square)
 ![platform](https://img.shields.io/badge/platform-linux%20x64%20%7C%20arm64-f97316?style=flat-square)
+[![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/pvlb-dev/dsh-lazygit)
 
 </div>
 
