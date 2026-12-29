@@ -6,8 +6,11 @@
 
 <sup><i>or: the Git TUI in the terminal you already have</i></sup>
 
+[![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/pvlb-dev/dsh-lazygit)
+
 <a href="https://git.pvlb.dev/dsh-plugins/dsh-lazygit"><img src="https://pvlb.dev/static/img/favicon.svg" width="16" height="16" alt="" /> Home repo - https://git.pvlb.dev/dsh-plugins/dsh-lazygit</a><br>
-<small>GitHub mirror (automatic): <a href="https://github.com/pvlb-dev/dsh-lazygit" target="_blank" rel="noreferrer">https://github.com/pvlb-dev/dsh-lazygit</a>.</small>
+<small>GitHub mirror (automatic): <a href="https://github.com/pvlb-dev/dsh-lazygit" target="_blank" rel="noreferrer">https://github.com/pvlb-dev/dsh-lazygit</a>.</small><br>
+<small>Listing: <a href="https://dsh-plugin.org/plugins/pvlb-dev/dsh-lazygit">https://dsh-plugin.org/plugins/pvlb-dev/dsh-lazygit</a></small>
 
 **Lazygit in the DSH core terminal. One card opens a normal terminal tab in the Session workspace.**
 
@@ -35,9 +38,10 @@ from the right sidebar's Start guide. The card opens a normal terminal tab in
 the current Session's workspace, runs lazygit there and names the tab Lazygit.
 The core terminal plugin owns rendering, window holds, reconnect and cleanup.
 
-**Status:** `0.2.2` is the current release. It contains the 0.2.1 icon fix, the
-README screenshot and repo links, and the DSH Plugin listing; npm's repository
-metadata points at the GitHub mirror.
+**Status:** `0.2.2` is the current release and the plugin is listed on
+[dsh-plugin.org](https://dsh-plugin.org/plugins/pvlb-dev/dsh-lazygit). It
+contains the 0.2.1 icon fix, the README screenshot and repo links, and the DSH
+Plugin listing; npm's repository metadata points at the GitHub mirror.
 
 When [dsh-lazyvim](https://git.pvlb.dev/dsh-plugins/dsh-lazyvim) 0.3.0+ is
 installed it embeds its own Lazygit integration and pinned lazygit binaries.
